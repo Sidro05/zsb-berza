@@ -1,0 +1,109 @@
+{
+  "updated": "2026-12-09 10:00",
+  "dealers": {
+    "ah5": [
+      {
+        "id": "gaga",
+        "name": "Gaga",
+        "sell": 71214,
+        "buy": 65678
+      },
+      {
+        "id": "zs",
+        "name": "Zlatni Standard",
+        "sell": 71500,
+        "buy": 66200
+      },
+      {
+        "id": "tavex",
+        "name": "Tavex",
+        "sell": 71800,
+        "buy": 66500
+      },
+      {
+        "id": "as",
+        "name": "Zlatara AS",
+        "sell": 72100,
+        "buy": 65900
+      }
+    ],
+    "ah10": [
+      {
+        "id": "gaga",
+        "name": "Gaga",
+        "sell": 138045,
+        "buy": 131356
+      },
+      {
+        "id": "zs",
+        "name": "Zlatni Standard",
+        "sell": 138500,
+        "buy": 132000
+      },
+      {
+        "id": "tavex",
+        "name": "Tavex",
+        "sell": 138900,
+        "buy": 132400
+      },
+      {
+        "id": "as",
+        "name": "Zlatara AS",
+        "sell": 139400,
+        "buy": 131000
+      }
+    ],
+    "ah1oz": [
+      {
+        "id": "gaga",
+        "name": "Gaga",
+        "sell": 435500,
+        "buy": 415000
+      },
+      {
+        "id": "zs",
+        "name": "Zlatni Standard",
+        "sell": 434900,
+        "buy": 416000
+      },
+      {
+        "id": "tavex",
+        "name": "Tavex",
+        "sell": 434743,
+        "buy": 416347
+      },
+      {
+        "id": "as",
+        "name": "Zlatara AS",
+        "sell": 436200,
+        "buy": 414500
+      }
+    ],
+    "phil1oz": [
+      {
+        "id": "gaga",
+        "name": "Gaga",
+        "sell": 9098,
+        "buy": 6640
+      },
+      {
+        "id": "zs",
+        "name": "Zlatni Standard",
+        "sell": 7650,
+        "buy": 5400
+      },
+      {
+        "id": "tavex",
+        "name": "Tavex",
+        "sell": 7315,
+        "buy": 5256
+      },
+      {
+        "id": "as",
+        "name": "Zlatara AS",
+        "sell": 7890,
+        "buy": 5350
+      }
+    ]
+  }
+}
