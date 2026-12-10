@@ -156,15 +156,22 @@ def main():
     for prod_key, prod_targets in targets.items():
         rows = dealers.get(prod_key, [])
         for row in rows:
-            if row.get("id") == "gaga" and prod_key in gaga_prices:
-                row["sell"], row["buy"] = gaga_prices[prod_key]
+            rid = row.get("id")
+            if rid == "gaga":
+                if prod_key in gaga_prices:
+                    row["sell"], row["buy"] = gaga_prices[prod_key]
+                else:
+                    row["sell"], row["buy"] = None, None
                 continue
-            t = prod_targets.get(row.get("id"))
+            t = prod_targets.get(rid)
             if not t:
+                row["sell"], row["buy"] = None, None
                 continue
             pair = try_fetch_pair(*t)
             if pair:
                 row["sell"], row["buy"] = pair
+            else:
+                row["sell"], row["buy"] = None, None
 
     spot = fetch_spot_and_fx()
     if spot:
