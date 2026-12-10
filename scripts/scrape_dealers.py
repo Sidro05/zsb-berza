@@ -41,6 +41,36 @@ def try_fetch_pair(url: str, min_val: int, max_val: int):
     return None
 
 
+def fetch_gaga_all() -> dict:
+    out = {}
+    try:
+        r = requests.get("https://www.menjacnicegaga.rs/sr/investiciono-zlato-i-srebro", headers=HEADERS, timeout=15)
+        if not r.ok:
+            return out
+        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+        patterns = {
+            "ah5": (r"Argor Heraeus poluga 5 g(.*?)Argor Heraeus poluga 10 g", 45000, 140000),
+            "ah10": (r"Argor Heraeus poluga 10 g(.*?)Argor Heraeus poluga 20 g", 90000, 260000),
+            "ah1oz": (r"Argor Heraeus poluga 1 unca(.*?)Argor Heraeus poluga 50 g", 260000, 750000),
+            "phil1oz": (r"Bečka Filharmonija srebro 1 oz(.*?)(?:Dodaci|Zašto investiciono|$)", 3500, 25000),
+        }
+        for key, (pat, lo_b, hi_b) in patterns.items():
+            m = re.search(pat, text, re.S)
+            if not m:
+                continue
+            chunk = m.group(1)
+            sell_m = re.search(r"(\d{1,3}(?:\.\d{3})*)\s*RSD", chunk)
+            buy_m = re.search(r"Otkupljujemo za:\s*(\d{1,3}(?:\.\d{3})*)\s*RSD", chunk)
+            if sell_m and buy_m:
+                sell_v = int(sell_m.group(1).replace(".", ""))
+                buy_v = int(buy_m.group(1).replace(".", ""))
+                if lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
+                    out[key] = (sell_v, buy_v)
+    except Exception:
+        pass
+    return out
+
+
 def fetch_spot_and_fx() -> dict:
     spot = {}
     try:
@@ -105,6 +135,7 @@ def main():
     data = json.loads(PODACI_PATH.read_text(encoding="utf-8"))
     dealers = data.get("dealers", {})
 
+    gaga_prices = fetch_gaga_all()
     targets = {
         "ah5": {
             "tavex": ("https://tavex.rs/zlato/zlatna-poluga-5g-argor-heraeus/", 45000, 140000),
@@ -125,6 +156,9 @@ def main():
     for prod_key, prod_targets in targets.items():
         rows = dealers.get(prod_key, [])
         for row in rows:
+            if row.get("id") == "gaga" and prod_key in gaga_prices:
+                row["sell"], row["buy"] = gaga_prices[prod_key]
+                continue
             t = prod_targets.get(row.get("id"))
             if not t:
                 continue
@@ -141,7 +175,7 @@ def main():
     now_bg = datetime.now(ZoneInfo("Europe/Belgrade")).strftime("%d.%m.%Y %H:%M")
     data["updated"] = now_bg
     PODACI_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("Azurirano:", now_bg, "spot:", spot)
+    print("Azurirano:", now_bg, "gaga:", gaga_prices, "spot:", spot)
 
 
 if __name__ == "__main__":
