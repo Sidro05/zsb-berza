@@ -1,5 +1,5 @@
 {
-  "updated": "09.12.2026 21:58",
+  "updated": "2026-12-09 10:00",
   "dealers": {
     "ah5": [
       {
@@ -105,5 +105,28 @@
         "buy": 5350
       }
     ]
+  },
+  "fed": {
+    "rate": "4,00% – 4,25%",
+    "meeting": "8–9. dec 2026.",
+    "signal": "Podignuto +25 bps",
+    "note": "Odluka 9. dec: 4,00% – 4,25%"
+  },
+  "forecasts": {
+    "ubs": {
+      "title": "UBS (dec 2026)",
+      "target": 5000,
+      "note": "Prosek 2027: 4.600 $"
+    },
+    "gs": {
+      "title": "Goldman Sachs (nov 2026)",
+      "target": 4650,
+      "note": "Bazni scenario stabilnih stopa"
+    },
+    "jpm": {
+      "title": "J.P. Morgan (dec 2026)",
+      "target": 4500,
+      "note": "Prosek 2027: 4.100 $ · Srebro: 56 $"
+    }
   }
 }
