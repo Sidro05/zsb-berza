@@ -2292,8 +2292,8 @@
       const badgeEl = document.getElementById(`${prefix}AlarmBadge`);
 
       if (prefix === 'xau') {
-        updateXauDisplayInputs();
-        renderXauRangeChart();
+        try { updateXauDisplayInputs(); } catch (e) { console.error(e); }
+        try { renderXauRangeChart(); } catch (e) { console.error(e); }
         if (Number.isFinite(current) && Number.isFinite(eurUsd) && eurUsd > 0) {
           if (xauUnitMode === 'eur_g') {
             const eurPerGram = (current / eurUsd) / TROY_OZ_TO_GRAMS;
@@ -2305,8 +2305,8 @@
           eurGramEl.textContent = '—';
         }
       } else {
-        updateXagDisplayInputs();
-        renderXagRangeChart();
+        try { updateXagDisplayInputs(); } catch (e) { console.error(e); }
+        try { renderXagRangeChart(); } catch (e) { console.error(e); }
         if (Number.isFinite(current) && Number.isFinite(eurUsd) && eurUsd > 0) {
           if (xagUnitMode === 'eur_g') {
             const eurPerGram = (current / eurUsd) / TROY_OZ_TO_GRAMS;
@@ -2385,7 +2385,7 @@
           parsed.silver = SILVER_HISTORY;
           localStorage.setItem(ROLLING_CHART_KEY, JSON.stringify(parsed));
         } catch (e) {}
-        chartInstance.update('none');
+        try { chartInstance.update('none'); } catch (e) { console.error(e); }
       }
     }
 
@@ -2723,12 +2723,12 @@
     });
 
     function recalculateAll() {
-      updateFxTrends();
-      updateMetal('xau', BASE_PRICES.xau, goldChart);
-      updateMetal('xag', BASE_PRICES.xag, silverChart);
-      if (typeof applyRefLines === 'function') applyRefLines();
-      updateForecastCurrentLine();
-      if (typeof updatePortfolioCalc === 'function') updatePortfolioCalc();
+      try { updateFxTrends(); } catch (e) { console.error(e); }
+      try { updateMetal('xau', BASE_PRICES.xau, goldChart); } catch (e) { console.error(e); }
+      try { updateMetal('xag', BASE_PRICES.xag, silverChart); } catch (e) { console.error(e); }
+      try { if (typeof applyRefLines === 'function') applyRefLines(); } catch (e) { console.error(e); }
+      try { updateForecastCurrentLine(); } catch (e) { console.error(e); }
+      try { if (typeof updatePortfolioCalc === 'function') updatePortfolioCalc(); } catch (e) { console.error(e); }
     }
 
     const REF_HISTORY_KEY = 'zsi_ref_history_v1';
@@ -3988,7 +3988,7 @@
 
         let usedPodaciFallback = false;
         let podaciUpdatedLabel = '';
-        if (!Number.isFinite(xauPrice) && !Number.isFinite(xagPrice)) {
+        if (!Number.isFinite(xauPrice) || !Number.isFinite(xagPrice) || !Number.isFinite(eurUsdVal)) {
           try {
             if (window.location.protocol && window.location.protocol.startsWith('http')) {
               const pRes = await fetchWithTimeout(`./podaci.json?t=${Date.now()}`, 5000);
