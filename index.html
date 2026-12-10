@@ -1489,13 +1489,13 @@
               DEALER_DATA[k] = baseList.map((baseRow) => {
                 const match = savedList.find((r) => r && r.id === baseRow.id);
                 if (!match) return { ...baseRow };
-                const sell = Number(match.sell);
-                const buy = Number(match.buy);
+                const sell = match.sell === null ? null : Number(match.sell);
+                const buy = match.buy === null ? null : Number(match.buy);
                 return {
                   ...baseRow,
                   ...match,
-                  sell: Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell,
-                  buy: Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy
+                  sell: match.sell === null ? null : (Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell),
+                  buy: match.buy === null ? null : (Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy)
                 };
               });
             }
@@ -1652,10 +1652,12 @@
 
       const container = document.getElementById('dealerTableBody');
       container.innerHTML = rows.map((row) => {
-        const spread = Number.isFinite(row.sell) && Number.isFinite(row.buy) ? row.sell - row.buy : null;
+        const hasSell = Number.isFinite(row.sell) && row.sell > 0;
+        const hasBuy = Number.isFinite(row.buy) && row.buy > 0;
+        const spread = hasSell && hasBuy ? row.sell - row.buy : null;
         const spreadPct = spread !== null && row.sell > 0 ? (spread / row.sell) * 100 : null;
-        const isBestSell = minSell !== null && row.sell === minSell;
-        const isBestBuy = maxBuy !== null && row.buy === maxBuy;
+        const isBestSell = minSell !== null && hasSell && row.sell === minSell;
+        const isBestBuy = maxBuy !== null && hasBuy && row.buy === maxBuy;
 
         const badges = [];
         if (isBestSell) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Najniža<br>prodajna</span>');
@@ -1675,12 +1677,10 @@
             </div>
             <div class="shrink-0 flex flex-col items-end gap-1 tabular-nums">
               <div class="w-[140px] sm:w-[168px] rounded-lg border ${isBestSell ? 'border-emerald-400/55 bg-emerald-500/12 text-emerald-300 shadow-inner shadow-emerald-500/10' : 'border-slate-700/85 bg-[#040f24]/90 text-white'} px-2.5 py-0.5 flex items-baseline justify-end gap-1">
-                <span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.sell, 0)}</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>
+                ${hasSell ? `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.sell, 0)}</span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>` : `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-400">-</span>`}
               </div>
               <div class="w-[140px] sm:w-[168px] rounded-lg border ${isBestBuy ? 'border-sky-400/55 bg-sky-500/12 text-sky-300 shadow-inner shadow-sky-500/10' : 'border-slate-700/85 bg-[#040f24]/90 text-slate-100'} px-2.5 py-0.5 flex items-baseline justify-end gap-1">
-                <span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.buy, 0)}</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>
+                ${hasBuy ? `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.buy, 0)}</span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>` : `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-400">-</span>`}
               </div>
               <div class="w-[140px] sm:w-[168px] rounded-lg border border-slate-800/90 bg-slate-950/75 px-2.5 py-0.5 text-right text-[11px] font-semibold text-slate-300">
                 ${spread !== null ? `${fmtNum(spread, 0)} RSD <span class="text-slate-400 font-normal">(${fmtNum(spreadPct, 1)}%)</span>` : '—'}
@@ -4284,13 +4284,13 @@
               DEALER_DATA[prodKey] = baseList.map((baseRow) => {
                 const match = incoming.find((r) => r && r.id === baseRow.id);
                 if (!match) return { ...baseRow };
-                const sell = Number(match.sell);
-                const buy = Number(match.buy);
+                const sell = match.sell === null ? null : Number(match.sell);
+                const buy = match.buy === null ? null : Number(match.buy);
                 return {
                   ...baseRow,
                   ...match,
-                  sell: Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell,
-                  buy: Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy
+                  sell: match.sell === null ? null : (Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell),
+                  buy: match.buy === null ? null : (Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy)
                 };
               });
             }

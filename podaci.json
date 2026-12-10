@@ -1,5 +1,5 @@
 {
-  "updated": "10.12.2026 12:00",
+  "updated": "10.12.2026 12:15",
   "dealers": {
     "ah5": [
       {
@@ -23,8 +23,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 72100,
-        "buy": 65900
+        "sell": null,
+        "buy": null
       }
     ],
     "ah10": [
@@ -49,8 +49,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 139400,
-        "buy": 131000
+        "sell": null,
+        "buy": null
       }
     ],
     "ah1oz": [
@@ -75,8 +75,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 424358,
-        "buy": 414500
+        "sell": null,
+        "buy": null
       }
     ],
     "phil1oz": [
@@ -89,8 +89,8 @@
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 7650,
-        "buy": 5400
+        "sell": null,
+        "buy": null
       },
       {
         "id": "tavex",
@@ -101,8 +101,8 @@
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 7890,
-        "buy": 5350
+        "sell": null,
+        "buy": null
       }
     ]
   },
