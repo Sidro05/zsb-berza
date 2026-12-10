@@ -3906,9 +3906,11 @@
       const statusEl = document.getElementById('liveSyncStatus');
       const iconEl = document.getElementById('refreshIcon');
       if (iconEl) iconEl.classList.add('animate-spin');
-      statusEl.textContent = 'Osvežavanje...';
-      statusEl.className = 'text-xs font-semibold text-amber-300 tabular-nums';
-      const fetchWithTimeout = async (url, ms = 8000) => {
+      if (statusEl) {
+        statusEl.textContent = 'Osvežavanje...';
+        statusEl.className = 'text-xs font-semibold text-amber-300 tabular-nums';
+      }
+      const fetchWithTimeout = async (url, ms = 5000) => {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), ms);
         try {
@@ -3923,51 +3925,91 @@
         let eurUsdVal = null;
         let eurRsdVal = null;
 
-        const [xauRes, xagRes, fxRes] = await Promise.allSettled([
+        const [xauRes, xagRes, fxRes, gpRes, fbXau, fbXag, fbEur] = await Promise.allSettled([
           fetchWithTimeout('https://api.gold-api.com/price/XAU'),
           fetchWithTimeout('https://api.gold-api.com/price/XAG'),
-          fetchWithTimeout('https://open.er-api.com/v6/latest/EUR')
+          fetchWithTimeout('https://open.er-api.com/v6/latest/EUR'),
+          fetchWithTimeout('https://data-asg.goldprice.org/dbXRates/USD'),
+          fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.json'),
+          fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xag.json'),
+          fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json')
         ]);
 
         if (xauRes.status === 'fulfilled' && xauRes.value.ok) {
-          const d = await xauRes.value.json();
-          if (Number.isFinite(Number(d.price))) xauPrice = Number(d.price);
+          try {
+            const d = await xauRes.value.json();
+            if (Number.isFinite(Number(d.price))) xauPrice = Number(d.price);
+          } catch (e) {}
         }
         if (xagRes.status === 'fulfilled' && xagRes.value.ok) {
-          const d = await xagRes.value.json();
-          if (Number.isFinite(Number(d.price))) xagPrice = Number(d.price);
+          try {
+            const d = await xagRes.value.json();
+            if (Number.isFinite(Number(d.price))) xagPrice = Number(d.price);
+          } catch (e) {}
         }
         if (fxRes.status === 'fulfilled' && fxRes.value.ok) {
-          const d = await fxRes.value.json();
-          if (d.rates && Number.isFinite(Number(d.rates.USD))) eurUsdVal = Number(d.rates.USD);
-          if (d.rates && Number.isFinite(Number(d.rates.RSD))) eurRsdVal = Number(d.rates.RSD);
+          try {
+            const d = await fxRes.value.json();
+            if (d.rates && Number.isFinite(Number(d.rates.USD))) eurUsdVal = Number(d.rates.USD);
+            if (d.rates && Number.isFinite(Number(d.rates.RSD))) eurRsdVal = Number(d.rates.RSD);
+          } catch (e) {}
         }
 
-        // Rezervni CORS API preko jsDelivr ako primarni izvor nije dostupan
-        if (!Number.isFinite(xauPrice) || !Number.isFinite(xagPrice) || !Number.isFinite(eurUsdVal)) {
-          const [fbXau, fbXag, fbEur] = await Promise.allSettled([
-            !Number.isFinite(xauPrice) ? fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.json') : Promise.resolve(null),
-            !Number.isFinite(xagPrice) ? fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xag.json') : Promise.resolve(null),
-            (!Number.isFinite(eurUsdVal) || !Number.isFinite(eurRsdVal)) ? fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.json') : Promise.resolve(null)
-          ]);
-          if (!Number.isFinite(xauPrice) && fbXau.status === 'fulfilled' && fbXau.value && fbXau.value.ok) {
+        if ((!Number.isFinite(xauPrice) || !Number.isFinite(xagPrice)) && gpRes.status === 'fulfilled' && gpRes.value.ok) {
+          try {
+            const gpData = await gpRes.value.json();
+            const item = gpData && Array.isArray(gpData.items) ? gpData.items[0] : null;
+            if (item) {
+              if (!Number.isFinite(xauPrice) && Number.isFinite(Number(item.xauPrice))) xauPrice = Number(item.xauPrice);
+              if (!Number.isFinite(xagPrice) && Number.isFinite(Number(item.xagPrice))) xagPrice = Number(item.xagPrice);
+            }
+          } catch (e) {}
+        }
+
+        if (!Number.isFinite(xauPrice) && fbXau.status === 'fulfilled' && fbXau.value.ok) {
+          try {
             const d = await fbXau.value.json();
             if (d.xau && Number.isFinite(Number(d.xau.usd))) xauPrice = Number(d.xau.usd);
-          }
-          if (!Number.isFinite(xagPrice) && fbXag.status === 'fulfilled' && fbXag.value && fbXag.value.ok) {
+          } catch (e) {}
+        }
+        if (!Number.isFinite(xagPrice) && fbXag.status === 'fulfilled' && fbXag.value.ok) {
+          try {
             const d = await fbXag.value.json();
             if (d.xag && Number.isFinite(Number(d.xag.usd))) xagPrice = Number(d.xag.usd);
-          }
-          if (fbEur.status === 'fulfilled' && fbEur.value && fbEur.value.ok) {
+          } catch (e) {}
+        }
+        if ((!Number.isFinite(eurUsdVal) || !Number.isFinite(eurRsdVal)) && fbEur.status === 'fulfilled' && fbEur.value.ok) {
+          try {
             const d = await fbEur.value.json();
             if (!Number.isFinite(eurUsdVal) && d.eur && Number.isFinite(Number(d.eur.usd))) eurUsdVal = Number(d.eur.usd);
             if (!Number.isFinite(eurRsdVal) && d.eur && Number.isFinite(Number(d.eur.rsd))) eurRsdVal = Number(d.eur.rsd);
-          }
+          } catch (e) {}
         }
 
-        if (!Number.isFinite(xauPrice) || !Number.isFinite(xagPrice)) throw new Error('API error');
-        document.getElementById('xauCurrent').value = xauPrice.toFixed(2);
-        document.getElementById('xagCurrent').value = xagPrice.toFixed(2);
+        let usedPodaciFallback = false;
+        let podaciUpdatedLabel = '';
+        if (!Number.isFinite(xauPrice) && !Number.isFinite(xagPrice)) {
+          try {
+            if (window.location.protocol && window.location.protocol.startsWith('http')) {
+              const pRes = await fetchWithTimeout(`./podaci.json?t=${Date.now()}`, 5000);
+              if (pRes.ok) {
+                const pData = await pRes.json();
+                if (pData && pData.spot) {
+                  if (Number.isFinite(Number(pData.spot.xau))) xauPrice = Number(pData.spot.xau);
+                  if (Number.isFinite(Number(pData.spot.xag))) xagPrice = Number(pData.spot.xag);
+                  if (!Number.isFinite(eurUsdVal) && Number.isFinite(Number(pData.spot.eurUsd))) eurUsdVal = Number(pData.spot.eurUsd);
+                  if (!Number.isFinite(eurRsdVal) && Number.isFinite(Number(pData.spot.eurRsd))) eurRsdVal = Number(pData.spot.eurRsd);
+                  usedPodaciFallback = Number.isFinite(xauPrice) || Number.isFinite(xagPrice);
+                  podaciUpdatedLabel = pData.updated ? String(pData.updated) : '';
+                }
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (!Number.isFinite(xauPrice) && !Number.isFinite(xagPrice)) throw new Error('API error');
+        if (Number.isFinite(xauPrice)) document.getElementById('xauCurrent').value = xauPrice.toFixed(2);
+        if (Number.isFinite(xagPrice)) document.getElementById('xagCurrent').value = xagPrice.toFixed(2);
 
         if (Number.isFinite(eurUsdVal) && eurUsdVal > 0) {
           const oldEu = parseFloat(document.getElementById('eurUsd').value) || fxPrevRates.eurUsd;
@@ -3987,31 +4029,41 @@
             document.getElementById('usdRsd').value = usdRsdVal.toFixed(2);
           }
         }
-        recalculateAll();
-        saveState();
-        const checkAndNotify = (label, nowVal, prevVal, weekVal) => {
-          if (!Number.isFinite(nowVal)) return;
-          if (Number.isFinite(prevVal) && prevVal > 0) {
-            const dPct = ((nowVal - prevVal) / prevVal) * 100;
-            if (Math.abs(dPct) >= DAILY_ALARM_PCT) {
-              sendAlarmNotification(`ZSB DNEVNI ALARM: ${label} ${fmtPct(dPct)}`, `Trenutna cena: ${fmtNum(nowVal)} $/oz (prag ±${DAILY_ALARM_PCT}%)`);
+        try { recalculateAll(); } catch (e) { console.error(e); }
+        try { saveState(); } catch (e) { console.error(e); }
+        try {
+          const checkAndNotify = (label, nowVal, prevVal, weekVal) => {
+            if (!Number.isFinite(nowVal)) return;
+            if (Number.isFinite(prevVal) && prevVal > 0) {
+              const dPct = ((nowVal - prevVal) / prevVal) * 100;
+              if (Math.abs(dPct) >= DAILY_ALARM_PCT) {
+                sendAlarmNotification(`ZSB DNEVNI ALARM: ${label} ${fmtPct(dPct)}`, `Trenutna cena: ${fmtNum(nowVal)} $/oz (prag ±${DAILY_ALARM_PCT}%)`);
+              }
             }
-          }
-          if (Number.isFinite(weekVal) && weekVal > 0) {
-            const wPct = ((nowVal - weekVal) / weekVal) * 100;
-            if (Math.abs(wPct) >= WEEKLY_ALARM_PCT) {
-              sendAlarmNotification(`ZSB NEDELJNI ALARM: ${label} ${fmtPct(wPct)}`, `Trenutna cena: ${fmtNum(nowVal)} $/oz (prag ±${WEEKLY_ALARM_PCT}%)`);
+            if (Number.isFinite(weekVal) && weekVal > 0) {
+              const wPct = ((nowVal - weekVal) / weekVal) * 100;
+              if (Math.abs(wPct) >= WEEKLY_ALARM_PCT) {
+                sendAlarmNotification(`ZSB NEDELJNI ALARM: ${label} ${fmtPct(wPct)}`, `Trenutna cena: ${fmtNum(nowVal)} $/oz (prag ±${WEEKLY_ALARM_PCT}%)`);
+              }
             }
+          };
+          checkAndNotify('Zlato (XAU)', parseFloat(document.getElementById('xauCurrent').value), parseFloat(document.getElementById('xauPrev').value), WEEKLY_BASE_PRICES.xau);
+          checkAndNotify('Srebro (XAG)', parseFloat(document.getElementById('xagCurrent').value), parseFloat(document.getElementById('xagPrev').value), WEEKLY_BASE_PRICES.xag);
+        } catch (e) { console.error(e); }
+        if (statusEl) {
+          if (usedPodaciFallback) {
+            statusEl.textContent = podaciUpdatedLabel ? `Sinhronizovano · ${podaciUpdatedLabel}` : 'Sinhronizovano · GitHub';
+          } else {
+            const nowStr = new Date().toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' });
+            statusEl.textContent = `Uživo · ${nowStr}`;
           }
-        };
-        checkAndNotify('Zlato (XAU)', parseFloat(document.getElementById('xauCurrent').value), parseFloat(document.getElementById('xauPrev').value), WEEKLY_BASE_PRICES.xau);
-        checkAndNotify('Srebro (XAG)', parseFloat(document.getElementById('xagCurrent').value), parseFloat(document.getElementById('xagPrev').value), WEEKLY_BASE_PRICES.xag);
-        const nowStr = new Date().toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' });
-        statusEl.textContent = `Uživo · ${nowStr}`;
-        statusEl.className = 'text-xs font-semibold text-emerald-300 tabular-nums';
+          statusEl.className = 'text-xs font-semibold text-emerald-300 tabular-nums';
+        }
       } catch (err) {
-        statusEl.textContent = 'Offline / sačuvane cene';
-        statusEl.className = 'text-xs font-semibold text-slate-400 tabular-nums';
+        if (statusEl) {
+          statusEl.textContent = 'Offline / sačuvane cene';
+          statusEl.className = 'text-xs font-semibold text-slate-400 tabular-nums';
+        }
       } finally {
         if (iconEl) iconEl.classList.remove('animate-spin');
       }
@@ -4272,13 +4324,14 @@
       if (!ok) syncDealersIfNewDay(true);
     });
 
-    loadState();
-    renderDealers();
-    checkQuarterlyRefUpdate();
-    applyRefLines();
-
-    recalculateAll();
-    renderDealers();
+    try {
+      loadState();
+      renderDealers();
+      checkQuarterlyRefUpdate();
+      applyRefLines();
+      recalculateAll();
+      renderDealers();
+    } catch (bootErr) { console.error(bootErr); }
     fetchLivePrices();
     fetchRepoPodaciJson().then((ok) => {
       if (!ok) syncDealersIfNewDay(true);
