@@ -1,24 +1,24 @@
 {
-  "updated": "10.12.2026 11:30",
+  "updated": "10.12.2026 12:00",
   "dealers": {
     "ah5": [
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 71214,
-        "buy": 65678
+        "sell": 71005,
+        "buy": 65504
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71500,
-        "buy": 66200
+        "sell": 71307,
+        "buy": 66249
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71800,
-        "buy": 66500
+        "sell": 71702,
+        "buy": 68199
       },
       {
         "id": "as",
@@ -31,20 +31,20 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 138045,
-        "buy": 131356
+        "sell": 137625,
+        "buy": 131008
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138500,
-        "buy": 132000
+        "sell": 138734,
+        "buy": 130608
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 138900,
-        "buy": 132400
+        "sell": 139732,
+        "buy": 133646
       },
       {
         "id": "as",
@@ -57,25 +57,25 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 435500,
-        "buy": 415000
+        "sell": 425641,
+        "buy": 407480
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 434900,
-        "buy": 416000
+        "sell": 430975,
+        "buy": 409014
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 434743,
-        "buy": 416347
+        "sell": 429709,
+        "buy": 412822
       },
       {
         "id": "as",
         "name": "Zlatara AS",
-        "sell": 436200,
+        "sell": 424358,
         "buy": 414500
       }
     ],
@@ -83,8 +83,8 @@
       {
         "id": "gaga",
         "name": "Gaga",
-        "sell": 9098,
-        "buy": 6640
+        "sell": 7367,
+        "buy": 4885
       },
       {
         "id": "zs",
@@ -95,8 +95,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 7315,
-        "buy": 5256
+        "sell": 7504,
+        "buy": 5391
       },
       {
         "id": "as",
