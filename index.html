@@ -170,6 +170,576 @@
     #zsbBrandPill .zsb-brand-title {
       color: #fcd34d !important;
     }
+    body.theme-snow section {
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    }
+    body.theme-snow footer,
+    body.theme-snow footer p {
+      color: #334155 !important;
+    }
+    /* === SVETLI REŽIM (VISOK KONTRAST) === */
+    body.ui-light {
+      color: #0f172a !important;
+    }
+    body.ui-light section,
+    body.ui-light #themePicker,
+    body.ui-light #reminderPanel,
+    body.ui-light #calcModal > div,
+    body.ui-light #calcFilterDrawer,
+    body.ui-light #calcCompareDrawer {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border-color: #64748b !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    }
+    body.ui-light section,
+    body.ui-light #themePicker,
+    body.ui-light #reminderPanel {
+      border-width: 1.5px !important;
+      border-color: #64748b !important;
+    }
+    body.ui-light #unifiedMetalCard,
+    body.ui-light #unified3gCard,
+    body.ui-light #calcModal > div {
+      border-width: 1.5px !important;
+      border-color: #d97706 !important;
+    }
+    /* Svi tamni unutrašnji kontejneri unutar kartica i modala */
+    body.ui-light section [class*="bg-slate-9"],
+    body.ui-light section [class*="bg-slate-8"],
+    body.ui-light section [class*="bg-[#0"],
+    body.ui-light section [class*="bg-gradient-to"],
+    body.ui-light #calcModal [class*="bg-slate-9"],
+    body.ui-light #calcModal [class*="bg-slate-8"],
+    body.ui-light #calcModal [class*="bg-[#0"],
+    body.ui-light #calcModal [class*="bg-[#1028"],
+    body.ui-light #calcModal [class*="bg-gradient-to"],
+    body.ui-light #themePicker [class*="bg-slate-9"],
+    body.ui-light #reminderPanel [class*="bg-slate-9"] {
+      background: #f8fafc !important;
+      background-image: none !important;
+      border-color: #94a3b8 !important;
+    }
+    body.ui-light section input,
+    body.ui-light section select,
+    body.ui-light #calcModal input,
+    body.ui-light #calcModal select {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    /* Sačuvaj boje tačkica za izbor tema u #themePicker */
+    body.ui-light #themePicker .theme-btn span {
+      border-color: rgba(15, 23, 42, 0.3) !important;
+    }
+    /* Sačuvaj aktivna zlatna i srebrna dugmad */
+    body.ui-light .bg-amber-400,
+    body.ui-light [class*="from-amber-300"] {
+      background: #f59e0b !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border-color: #d97706 !important;
+    }
+    body.ui-light .bg-slate-200 {
+      background: #cbd5e1 !important;
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    /* Visok kontrast za sve svetle tekstove */
+    body.ui-light section .text-white,
+    body.ui-light section .text-slate-100,
+    body.ui-light section .text-slate-200,
+    body.ui-light #calcModal .text-white,
+    body.ui-light #calcModal .text-slate-100,
+    body.ui-light #calcModal .text-slate-200,
+    body.ui-light #themePicker .text-white,
+    body.ui-light #themePicker .text-slate-200,
+    body.ui-light #reminderPanel .text-white,
+    body.ui-light #reminderPanel .text-slate-200 {
+      color: #0f172a !important;
+    }
+    body.ui-light section .text-slate-300,
+    body.ui-light section [class*="text-slate-300/"],
+    body.ui-light #calcModal .text-slate-300,
+    body.ui-light #themePicker .text-slate-300,
+    body.ui-light #reminderPanel .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.ui-light section .text-slate-400,
+    body.ui-light section .text-slate-500,
+    body.ui-light #calcModal .text-slate-400,
+    body.ui-light #themePicker .text-slate-400,
+    body.ui-light #reminderPanel .text-slate-400 {
+      color: #475569 !important;
+    }
+    body.ui-light section [class*="text-amber-"],
+    body.ui-light #calcModal [class*="text-amber-"] {
+      color: #92400e !important;
+    }
+    body.ui-light section [class*="text-emerald-"],
+    body.ui-light #calcModal [class*="text-emerald-"] {
+      color: #047857 !important;
+    }
+    body.ui-light section [class*="text-rose-"],
+    body.ui-light #calcModal [class*="text-rose-"] {
+      color: #be123c !important;
+    }
+    body.ui-light section [class*="text-sky-"],
+    body.ui-light #calcModal [class*="text-sky-"] {
+      color: #0369a1 !important;
+    }
+    body.ui-light section [class*="text-indigo-"],
+    body.ui-light #calcModal [class*="text-indigo-"] {
+      color: #3730a3 !important;
+    }
+    /* Tabele i razdelne linije */
+    body.ui-light section table tr,
+    body.ui-light section [class*="border-slate-"],
+    body.ui-light section [class*="border-blue-"],
+    body.ui-light #calcModal [class*="border-blue-"],
+    body.ui-light #calcModal [class*="divide-amber-"] > * {
+      border-color: #64748b !important;
+    }
+    /* Bedževi sa providnim pozadinama */
+    body.ui-light section [class*="bg-emerald-500/"],
+    body.ui-light #calcModal [class*="bg-emerald-500/"] {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    body.ui-light section [class*="bg-rose-500/"],
+    body.ui-light #calcModal [class*="bg-rose-500/"] {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    body.ui-light section [class*="bg-amber-400/"],
+    body.ui-light #calcModal [class*="bg-amber-400/"] {
+      background-color: rgba(245, 158, 11, 0.18) !important;
+    }
+    /* Kockica na graficima (.chart-inspect-btn) u svetlom režimu */
+    body.ui-light .chart-inspect-btn[aria-pressed="false"] {
+      background: #e2e8f0 !important;
+      border: 1.5px solid #475569 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2) !important;
+    }
+    body.ui-light .chart-inspect-btn[aria-pressed="false"] span {
+      background: #0f172a !important;
+    }
+    body.ui-light .chart-inspect-btn[aria-pressed="true"] {
+      background: #f59e0b !important;
+      border: 2px solid #92400e !important;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35) !important;
+    }
+    body.ui-light .chart-inspect-btn[aria-pressed="true"] span {
+      background: #0f172a !important;
+    }
+    /* Aktivne kartice poluga kod trgovaca (.prod-tab) u svetlom režimu */
+    body.ui-light #productTabs .prod-tab {
+      background: #f1f5f9 !important;
+      background-image: none !important;
+      border: 1.5px solid #94a3b8 !important;
+      color: #334155 !important;
+    }
+    body.ui-light #productTabs .prod-tab[data-metal="gold"][class*="from-amber-300"] {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%) !important;
+      border: 2px solid #b45309 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3) !important;
+    }
+    body.ui-light #productTabs .prod-tab[data-metal="silver"][class*="from-slate-100"],
+    body.ui-light #productTabs .prod-tab[data-metal="silver"][class*="from-slate-200"] {
+      background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%) !important;
+      border: 2px solid #334155 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(51, 65, 85, 0.25) !important;
+    }
+    body.ui-light section [class*="text-teal-"],
+    body.ui-light #reminderDrawer [class*="text-teal-"] {
+      color: #0f766e !important;
+    }
+    body.ui-light #reminderToggleBtn {
+      border-color: #0f766e !important;
+      color: #0f766e !important;
+    }
+    body.ui-light #reminderToggleBtn span.bg-teal-400 {
+      background-color: #0f766e !important;
+    }
+    body.ui-light #reminderDrawer [class*="text-emerald-"],
+    body.ui-light section [class*="text-emerald-"] {
+      color: #065f46 !important;
+    }
+    /* Prva kartica (#zsbBrandPill), gornja traka i tabovi u svetlom režimu */
+    body.ui-light > div:first-of-type {
+      background: transparent !important;
+      background-image: none !important;
+      border-bottom-color: #cbd5e1 !important;
+    }
+    body.ui-light #zsbBrandPill {
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1) !important;
+    }
+    body.ui-light #zsbBrandPill .zsb-brand-title,
+    body.ui-light #zsbBrandPill span {
+      color: #92400e !important;
+    }
+    body.ui-light #zsbBrandPill #calcLogoBtn {
+      background: #f8fafc !important;
+      border-color: #d97706 !important;
+    }
+    body.ui-light #viewTabs .view-tab {
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 1.5px solid #64748b !important;
+      color: #334155 !important;
+    }
+    body.ui-light #viewTabs .view-tab[class*="bg-amber-"],
+    body.ui-light #viewTabs .view-tab[class*="from-amber-"],
+    body.ui-light #viewTabs .view-tab.bg-blue-600,
+    body.ui-light #viewTabs .view-tab[class*="bg-blue-"] {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%) !important;
+      border: 1.5px solid #b45309 !important;
+      color: #0f172a !important;
+    }
+    /* Uočljivo dugme za zlato i srebro u svetlom režimu */
+    body.ui-light #tabMetalXau.opacity-100,
+    body.ui-light #tabMetalXau[class*="ring-amber-"] {
+      background: rgba(245, 158, 11, 0.22) !important;
+      border: 2px solid #b45309 !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.28) !important;
+    }
+    body.ui-light #tabMetalXag.opacity-100,
+    body.ui-light #tabMetalXag[class*="ring-slate-300"] {
+      background: rgba(100, 116, 139, 0.22) !important;
+      border: 2px solid #334155 !important;
+      box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.28) !important;
+    }
+    body.ui-light #tabMetalXau.opacity-65,
+    body.ui-light #tabMetalXag.opacity-65 {
+      background: #e2e8f0 !important;
+      border: 1.5px solid #94a3b8 !important;
+      opacity: 0.75 !important;
+    }
+    /* Prva kartica u zaglavlju (od ZSB do dugmadi/statusa) u svetlom režimu */
+    body.ui-light header > div.max-w-2xl,
+    body.ui-light header .bg-slate-950\/70 {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border: 1.5px solid #64748b !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12) !important;
+    }
+    body.ui-light header [class*="bg-slate-9"]:not(#calcLogoBtn):not(#zsbBrandPill) {
+      background: #f8fafc !important;
+      background-image: none !important;
+      border-color: #94a3b8 !important;
+    }
+    body.ui-light header .text-white,
+    body.ui-light header .text-slate-100,
+    body.ui-light header .text-slate-200 {
+      color: #0f172a !important;
+    }
+    body.ui-light header .text-slate-300 {
+      color: #334155 !important;
+    }
+    body.ui-light header .text-slate-400 {
+      color: #475569 !important;
+    }
+    body.ui-light header [class*="text-emerald-"] {
+      color: #047857 !important;
+    }
+    body.ui-light header [class*="text-amber-"] {
+      color: #92400e !important;
+    }
+    /* Pojačana ljubičasta boja za Medijanu u svetlom režimu */
+    body.ui-light section [class*="text-purple-"],
+    body.ui-light section [class*="text-violet-"],
+    body.ui-light section [class*="text-fuchsia-"] {
+      color: #5b21b6 !important;
+      font-weight: 700 !important;
+    }
+    /* Istaknuto aktivno dugme u opcijama (#themePicker) u svetlom režimu */
+    body.ui-light #themePicker button.border-amber-300 {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%) !important;
+      border: 2px solid #b45309 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.28) !important;
+    }
+    /* Jasna cena po gramu iznad glavne cene (i hero dugmad zlata/srebra) u svetlom režimu */
+    body.ui-light section [class*="text-slate-200/"],
+    body.ui-light #xagHeroLabel,
+    body.ui-light #xauHeroLabel {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    body.ui-light #xagPriceHeroBtn {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+      border: 1.5px solid #475569 !important;
+    }
+    body.ui-light #xauPriceHeroBtn {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%) !important;
+      border: 1.5px solid #b45309 !important;
+    }
+    /* Jasniji podnaslov i dugme ispod TRGOVCI u svetlom režimu */
+    body.ui-light section[data-section="dealers"] .text-slate-300 {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+    }
+    body.ui-light #dealerSyncInfoBtn {
+      color: #065f46 !important;
+      border: 1.5px solid #059669 !important;
+      background-color: rgba(16, 185, 129, 0.14) !important;
+      font-weight: 600 !important;
+    }
+    /* Iscrtani okviri oko dugmadi opsega grafikona (Dan, 3 dana, 7 dana, Mesec, 3 meseca, 6 meseci, Godina) */
+    .xau-range-btn,
+    .xag-range-btn {
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+    body.ui-light .xau-range-btn,
+    body.ui-light .xag-range-btn {
+      background: #ffffff !important;
+      border: 1.5px solid #64748b !important;
+      color: #1e293b !important;
+    }
+    body.ui-light .xau-range-btn.bg-amber-400 {
+      background: #f59e0b !important;
+      border: 1.5px solid #b45309 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    body.ui-light .xag-range-btn.bg-slate-200 {
+      background: #cbd5e1 !important;
+      border: 1.5px solid #334155 !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    /* Kursevi valuta dugme i polja u zaglavlju u svetlom režimu */
+    body.ui-light header [class*="bg-[#0"],
+    body.ui-light header input,
+    body.ui-light #fxDrawer input {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border: 1.5px solid #64748b !important;
+    }
+    body.ui-light #fxToggleBtn {
+      background: #f8fafc !important;
+      border: 1.5px solid #64748b !important;
+      color: #0f172a !important;
+    }
+    body.ui-light #fxToggleBtn span {
+      color: #0f172a !important;
+    }
+    body.ui-light #fxChevron {
+      color: #334155 !important;
+    }
+    /* Bolji kontrast kartica i dugmadi u Kalkulatoru u svetlom režimu */
+    body.ui-light #calcModal > div {
+      background: #e9eef5 !important;
+      border: 1.5px solid #b45309 !important;
+    }
+    body.ui-light #calcBody > div.rounded-3xl {
+      background: #ffffff !important;
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.ui-light #calcFilterToggleBtn,
+    body.ui-light #calcCompareToggleBtn {
+      background: #f8fafc !important;
+    }
+    body.ui-light #calcFilterToggleBtn:hover,
+    body.ui-light #calcCompareToggleBtn:hover {
+      background: #f1f5f9 !important;
+    }
+    body.ui-light #calcRowsContainer > div {
+      background: #fffbeb !important;
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    }
+    body.ui-light #itemCard_ag1oz {
+      background: #e2e8f0 !important;
+      border: 1.5px solid #475569 !important;
+    }
+    body.ui-light #calcDealerBuybackList > div {
+      background: #ffffff !important;
+      border: 1.5px solid #64748b !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+    }
+    body.ui-light #calcFilterDrawer,
+    body.ui-light #calcCompareDrawer {
+      background: #ffffff !important;
+      border: 1.5px solid #b45309 !important;
+    }
+    body.ui-light #calcFilterDrawer button,
+    body.ui-light #calcCompareDrawer button {
+      background: #f1f5f9 !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    body.ui-light #btnLockCalc,
+    body.ui-light #btnChangePinToggle,
+    body.ui-light #btnCloseCalc {
+      background: #f1f5f9 !important;
+      border: 1.5px solid #64748b !important;
+      color: #0f172a !important;
+    }
+    body.ui-light #btnResetCalc {
+      color: #475569 !important;
+    }
+    /* Jasan okvir za dugme Otključaj na ekranu za lozinku u svetlom režimu */
+    body.ui-light #btnUnlockCalc {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%) !important;
+      border: 2px solid #92400e !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28) !important;
+    }
+    body.ui-light #calcPinInput,
+    body.ui-light #calcPinConfirmInput {
+      background: #ffffff !important;
+      border: 1.5px solid #b45309 !important;
+      color: #0f172a !important;
+    }
+    /* Da Vinči + Svetli režim: čiste svetle kartice i redovi trgovaca */
+    body.ui-light.ui-industrial section,
+    body.ui-light.ui-industrial header > div.max-w-2xl,
+    body.ui-light.ui-industrial #themePicker {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+    }
+    body.ui-light.ui-industrial #dealerTableBody > div {
+      background: #f8fafc !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      border: 1.5px solid #64748b !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+    }
+    body.ui-light.ui-industrial #dealerTableBody > div[class*="border-l-emerald-"] {
+      border-left: 4px solid #059669 !important;
+    }
+    body.ui-light.ui-industrial #dealerTableBody > div .text-white,
+    body.ui-light.ui-industrial #dealerTableBody > div .text-slate-100,
+    body.ui-light.ui-industrial #dealerTableBody > div .text-slate-200 {
+      color: #0f172a !important;
+    }
+    /* Da Vinči: usklađeni uglovi gornje objedinjene kartice u kalkulatoru */
+    body.ui-industrial #calcBody > div.rounded-3xl {
+      border-radius: 6px !important;
+    }
+    body.ui-industrial #calcFilterToggleBtn {
+      border-top-left-radius: 6px !important;
+    }
+    body.ui-industrial #calcCompareToggleBtn {
+      border-top-right-radius: 6px !important;
+    }
+    body.ui-industrial #calcPnLBox {
+      border-bottom-left-radius: 6px !important;
+      border-bottom-right-radius: 6px !important;
+    }
+    /* Da Vinči + Svetli režim: jasan natpis i dugme ispod TRGOVCI */
+    body.ui-light.ui-industrial section[data-section="dealers"] .text-slate-300,
+    body.ui-light section[data-section="dealers"] > div:first-child > div.text-xs {
+      color: #0f172a !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
+    }
+    body.ui-light #dealerSyncInfoBtn,
+    body.ui-light #dealerSyncInfoBtn span {
+      color: #065f46 !important;
+      font-weight: 700 !important;
+    }
+    body.ui-light #dealerSyncInfoToast {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border: 1.5px solid #059669 !important;
+    }
+    body.ui-light .dealer-gold-divider {
+      height: 3px !important;
+      width: 8.5rem !important;
+      background: linear-gradient(90deg, rgba(217, 119, 6, 0.15) 0%, #d97706 22%, #b45309 50%, #d97706 78%, rgba(217, 119, 6, 0.15) 100%) !important;
+      box-shadow: 0 1px 4px rgba(180, 83, 9, 0.35) !important;
+    }
+    body.ui-light #dealerSubtitle {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      letter-spacing: 0 !important;
+      opacity: 1 !important;
+    }
+    /* Jedinstvena berzanska konzola (Uživo / Au-Ag / Alarmi / Osveži) u svetlom režimu */
+    body.ui-light #exchangeStatusConsole {
+      background: #f8fafc !important;
+      border: 1.5px solid #64748b !important;
+    }
+    body.ui-light #exchangeStatusConsole > *,
+    body.ui-light #exchangeStatusConsole > div.grid > * {
+      border-color: #94a3b8 !important;
+    }
+    body.ui-light #auAgRatioBadge {
+      background: #fef3c7 !important;
+      border: 1px solid #d97706 !important;
+      color: #92400e !important;
+    }
+    body.ui-light #exchangeDetailsDrawer {
+      background: #f1f5f9 !important;
+    }
+    body.ui-light #btnNotify,
+    body.ui-light #btnRefreshLive {
+      color: #0f172a !important;
+    }
+    body.ui-light #btnNotify[class*="bg-amber-400/15"] {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
+    body.ui-light #ratioAlarmToggleBtn {
+      background: #e2e8f0 !important;
+      border: 1.5px solid #64748b !important;
+      color: #0f172a !important;
+    }
+    body.ui-light #ratioAlarmToggleBtn[class*="bg-amber-400/20"] {
+      background: #fde68a !important;
+      border: 1.5px solid #b45309 !important;
+      color: #92400e !important;
+    }
+    /* Pokretna berzanska traka iznad Uživo */
+    @keyframes zsbTickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .zsb-ticker-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: zsbTickerScroll 24s linear infinite;
+      will-change: transform;
+    }
+    .zsb-ticker-wrap:hover .zsb-ticker-track {
+      animation-play-state: paused;
+    }
+    body.ui-light .zsb-ticker-wrap {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    body.ui-light .zsb-ticker-wrap .text-emerald-300 {
+      color: #047857 !important;
+    }
+    body.ui-light .zsb-ticker-wrap .text-amber-300 {
+      color: #92400e !important;
+    }
+    body.ui-light .zsb-ticker-wrap .text-slate-200,
+    body.ui-light .zsb-ticker-wrap .text-slate-300 {
+      color: #0f172a !important;
+    }
+    body.ui-light .zsb-ticker-wrap .text-sky-300,
+    body.ui-light .text-sky-300 {
+      color: #1d4ed8 !important;
+      font-weight: 800;
+    }
+    body.ui-light #consoleActionHint { background: #f1f5f9 !important; color: #0f172a !important; }
+    body.ui-light #btnNotifyDot {
+      --tw-ring-color: #f8fafc !important;
+    }
   </style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen pb-10 transition-colors duration-300" style="background: linear-gradient(135deg, #06283d 0%, #0d4a6b 50%, #041b29 100%);">
@@ -179,18 +749,19 @@
       <header class="relative space-y-3">
         <!-- Mali zupčanik za paletu boja u gornjem desnom uglu -->
         <div class="absolute top-0 right-0 z-30 flex flex-col items-end pointer-events-none">
-          <button id="paletteToggleBtn" type="button" aria-expanded="false" title="Paleta pozadine"
-            class="pointer-events-auto p-1 bg-transparent flex items-center justify-center opacity-60 hover:opacity-100 hover:scale-105 transition">
-            <svg id="paletteGearIcon" class="w-5 h-5 transition-transform duration-300" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <button id="paletteToggleBtn" type="button" aria-expanded="false" title="Opcije izgleda i teme"
+            class="pointer-events-auto p-1 bg-transparent flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 active:scale-95 transition">
+            <svg id="paletteGearIcon" class="w-5 h-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <defs>
-                <radialGradient id="topGoldCoin" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#fde68a"/>
-                  <stop offset="55%" stop-color="#d97706"/>
-                  <stop offset="100%" stop-color="#92400e"/>
-                </radialGradient>
+                <linearGradient id="proGoldGear" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
               </defs>
-              <circle cx="16" cy="16" r="13" fill="url(#topGoldCoin)" stroke="#fcd34d" stroke-opacity="0.65" stroke-width="1.3"/>
-              <circle cx="16" cy="16" r="9" stroke="#78350f" stroke-width="1" stroke-opacity="0.4"/>
+              <path fill="url(#proGoldGear)" stroke="#fde68a" stroke-width="0.6" stroke-linejoin="round"
+                d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065Z"/>
+              <circle cx="12" cy="12" r="3.1" fill="#06283d" stroke="#fde68a" stroke-width="1.2"/>
             </svg>
           </button>
 
@@ -219,11 +790,20 @@
                 <span class="w-3 h-3 rounded-full bg-[#631433] border border-white/40 shrink-0"></span>Rubin bordo
               </button>
               <button type="button" data-theme="bronze" class="theme-btn inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-slate-400 transition">
-                <span class="w-3 h-3 rounded-full bg-[#52390e] border border-white/40 shrink-0"></span>Zlatno bronzana
+                <span class="w-3 h-3 rounded-full bg-[#d97706] border border-amber-200/70 shrink-0"></span>Zlatna
               </button>
-              <button type="button" data-theme="anthracite" class="theme-btn inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-slate-400 transition">
-                <span class="w-3 h-3 rounded-full bg-[#182235] border border-white/40 shrink-0"></span>Antracit crna
+              <button type="button" data-theme="snow" class="theme-btn inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-200 hover:border-slate-400 transition">
+                <span class="w-3 h-3 rounded-full bg-white border border-slate-400 shrink-0"></span>Snežna
               </button>
+              <div class="text-[12px] uppercase tracking-wider text-slate-400 px-1.5 pt-1 pb-1 border-b border-slate-800">Režim prikaza</div>
+              <div id="colorModePicker" class="grid grid-cols-2 gap-1.5 pt-0.5">
+                <button type="button" data-color-mode="dark" class="color-mode-btn px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-amber-300 text-white transition text-center">
+                  Tamni
+                </button>
+                <button type="button" data-color-mode="light" class="color-mode-btn px-2 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-900/90 border border-slate-700 text-slate-300 hover:border-slate-400 transition text-center">
+                  Svetli
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -274,43 +854,128 @@
             </div>
           </div>
 
-          <div class="border-t border-white/10 pt-3 space-y-3">
-          <div class="flex flex-col items-center text-center gap-1.5">
-            <div class="inline-flex items-center justify-center gap-2.5">
-              <button id="autoRefreshInfoBtn" type="button" aria-expanded="false" title="Status auto-osvežavanja"
-                class="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-400/30 hover:border-emerald-300/60 flex items-center justify-center shrink-0 transition active:scale-95 cursor-pointer">
-                <span class="relative flex h-2 w-2">
+          <div class="border-t border-white/10 pt-3">
+          <div id="exchangeStatusConsole" class="rounded-2xl bg-[#071630]/85 border border-blue-800/60 divide-y divide-blue-800/40 overflow-hidden shadow-inner">
+            <!-- Pokretna berzanska traka -->
+            <div id="exchangeTickerBar" role="button" tabindex="0" title="Dodirni za GOLDEN SILVER RATIO i alarm" class="zsb-ticker-wrap w-full overflow-hidden bg-slate-950/65 py-1.5 select-none cursor-pointer">
+              <div id="exchangeTickerTrack" class="zsb-ticker-track text-[11px] font-bold tracking-wide tabular-nums whitespace-nowrap">
+                <span class="zsb-ticker-copy inline-flex items-center gap-4 px-3">
+                  <span class="inline-flex items-center gap-1.5 text-emerald-300"><span class="ticker-market-dot w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="ticker-market-text">TRŽIŠTE: OTVORENO</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-amber-300">XAU: <span class="ticker-xau-text">—</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-slate-200">XAG: <span class="ticker-xag-text">—</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-amber-300">AU/AG RATIO: <span class="ticker-ratio-text">—</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-sky-300">EUR/RSD: <span class="ticker-eur-text">—</span></span>
+                </span>
+                <span class="zsb-ticker-copy inline-flex items-center gap-4 px-3" aria-hidden="true">
+                  <span class="inline-flex items-center gap-1.5 text-emerald-300"><span class="ticker-market-dot w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="ticker-market-text">TRŽIŠTE: OTVORENO</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-amber-300">XAU: <span class="ticker-xau-text">—</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-slate-200">XAG: <span class="ticker-xag-text">—</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-amber-300">AU/AG RATIO: <span class="ticker-ratio-text">—</span></span>
+                  <span class="text-slate-500">•</span>
+                  <span class="text-sky-300">EUR/RSD: <span class="ticker-eur-text">—</span></span>
+                </span>
+              </div>
+            </div>
+            <!-- Gornji red: Uživo status + Berzanski pokazatelj (Au/Ag) + klizeći detalji -->
+            <button id="autoRefreshInfoBtn" type="button" aria-expanded="false" title="Dodirni za berzanske detalje"
+              class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-white/[0.03] transition text-left cursor-pointer">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                <span id="liveSyncStatus" class="text-xs font-semibold text-emerald-300 tabular-nums truncate">Povezivanje...</span>
+                <span id="saveIndicator" class="text-[11px] text-emerald-400/90 font-medium opacity-0 transition-opacity shrink-0">✓</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="auAgRatioBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-400/12 border border-amber-400/30 text-[11px] font-bold tracking-wider text-amber-200 uppercase">
+                  AU/AG RATIO
+                </span>
+                <svg id="exchangeChevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- Klizeći berzanski detalji -->
+            <div id="exchangeDetailsDrawer" class="slide-panel bg-slate-950/55">
+              <div class="px-3.5 py-3 space-y-2.5 tabular-nums">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="col-span-2 rounded-xl bg-slate-900/80 border border-amber-400/35 px-3 py-2 flex items-center justify-between gap-2">
+                    <div class="text-left">
+                      <div class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">GOLDEN SILVER RATIO</div>
+                      <div id="auAgRatioDetail" class="text-base font-black text-amber-300 leading-tight mt-0.5">—</div>
+                    </div>
+                    <button id="ratioAlarmToggleBtn" type="button"
+                      class="px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-950/90 text-[11px] font-bold text-slate-300 hover:border-amber-400/60 transition shrink-0">
+                      Alarm: OFF
+                    </button>
+                  </div>
+                  <div class="rounded-xl bg-slate-900/80 border border-blue-900/50 px-2 py-2 flex flex-col justify-center">
+                    <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Tržište</div>
+                    <div id="marketSessionDetail" class="text-xs font-extrabold text-emerald-300 mt-0.5">Otvoreno</div>
+                  </div>
+                </div>
+
+                <!-- Podešavanje praga za Au/Ag RATIO alarm -->
+                <div class="rounded-xl bg-slate-900/70 border border-blue-900/50 p-2.5">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Alarm za GOLDEN SILVER RATIO</span>
+                    <span id="ratioAlarmStateHint" class="text-[10px] font-semibold text-slate-400">Ispod min ili iznad max</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="flex items-center gap-1.5 bg-slate-950/80 border border-slate-700/80 rounded-lg px-2 py-1">
+                      <label for="ratioMinInput" class="text-[10px] font-semibold text-slate-400 shrink-0">Pad ≤</label>
+                      <input id="ratioMinInput" type="number" step="0.5" min="1" value="75"
+                        class="w-full bg-transparent text-xs font-bold text-white text-right focus:outline-none tabular-nums" />
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-950/80 border border-slate-700/80 rounded-lg px-2 py-1">
+                      <label for="ratioMaxInput" class="text-[10px] font-semibold text-slate-400 shrink-0">Rast ≥</label>
+                      <input id="ratioMaxInput" type="number" step="0.5" min="1" value="90"
+                        class="w-full bg-transparent text-xs font-bold text-white text-right focus:outline-none tabular-nums" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Donji red: Simetrična 2-delna komandna traka (samo ikone: Alarmi | Osveži) -->
+            <div class="grid grid-cols-2 divide-x divide-blue-800/40">
+              <button id="btnNotify" type="button" title="Alarmi za promenu cene" aria-label="Alarmi"
+                class="w-full inline-flex items-center justify-center py-2.5 bg-transparent text-slate-200 hover:bg-white/[0.04] transition">
+                <span class="relative inline-flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2a7 7 0 00-7 7v4.29l-1.71 1.7A1 1 0 004 17h16a1 1 0 00.71-1.71L19 13.29V9a7 7 0 00-7-7zm0 20a3 3 0 01-2.83-2h5.66A3 3 0 0112 22z"/>
+                  </svg>
+                  <span id="btnNotifyDot" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-[#071630] transition-opacity duration-200"></span>
                 </span>
               </button>
-              <div id="liveSyncStatus" class="text-xs font-semibold text-emerald-300 tabular-nums">Povezivanje...</div>
-              <span id="saveIndicator" class="text-[11px] text-emerald-400/90 font-medium opacity-0 transition-opacity">✓ Sačuvano</span>
+              <button id="btnRefreshLive" type="button" title="Osveži cene odmah" aria-label="Osveži cene odmah"
+                class="w-full inline-flex items-center justify-center py-2.5 bg-transparent text-slate-200 hover:bg-white/[0.04] hover:text-emerald-200 transition">
+                <svg id="refreshIcon" class="w-5 h-5 text-emerald-400 transition-transform duration-500 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.2" fill="#6ee7b7"/>
+                </svg>
+              </button>
             </div>
-            <div id="autoRefreshToast" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-semibold text-emerald-200">
-              <span>Auto-osvežavanje · 1h</span>
+            <!-- Objašnjenje koje se prikazuje samo kada se pritisne dugme -->
+            <div id="consoleActionHint" class="hidden px-3 py-2 bg-slate-950/75 text-[11px] text-slate-200 flex items-center justify-between gap-2">
+              <span id="consoleActionHintText" class="leading-snug"></span>
+              <button id="consoleActionHintClose" type="button" aria-label="Zatvori objašnjenje" class="text-slate-400 hover:text-white text-xs font-bold px-1 shrink-0">✕</button>
             </div>
           </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="btnNotify" type="button" title="Uključi obaveštenja"
-              class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900/85 text-slate-200 border border-slate-700/75 hover:border-amber-400/50 transition">
-              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-2.83-2h5.66A3 3 0 0110 18z"/>
-              </svg>
-              <span id="btnNotifyLabel">Alarmi</span>
-            </button>
-            <button id="btnRefreshLive" type="button" title="Osveži cene odmah"
-              class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900/85 text-slate-200 border border-slate-700/75 hover:border-emerald-400/50 hover:text-emerald-200 transition">
-              <svg id="refreshIcon" class="w-3.5 h-3.5 text-emerald-400 transition-transform duration-500 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/>
-              </svg>
-              <span>Osveži</span>
-            </button>
           </div>
 
           <div id="inAppAlarmBanner" class="hidden rounded-xl bg-amber-500/15 border border-amber-400/45 px-3 py-2 text-xs text-amber-100 flex items-start justify-between gap-2">
-            <div class="space-y-0.5 min-w-0">
+            <div class="space-y-0.5">
               <div id="inAppAlarmTitle" class="font-bold text-amber-300"></div>
               <div id="inAppAlarmBody" class="text-[11px] text-amber-100/90 leading-snug"></div>
             </div>
@@ -354,7 +1019,6 @@
                     class="w-full bg-[#041029]/80 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-white text-xs font-semibold tabular-nums" />
                 </div>
               </div>
-            </div>
             </div>
           </div>
 
@@ -444,8 +1108,8 @@
             </div>
             <div class="flex items-center gap-2">
               <div class="inline-flex rounded-xl bg-[#041029] border border-blue-800/70 p-0.5 text-[12px] font-bold">
-                <button type="button" data-xau-unit="usd_oz" class="xau-unit-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">$/oz</button>
-                <button type="button" data-xau-unit="eur_g" class="xau-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">€/g</button>
+                <button type="button" data-xau-unit="eur_g" class="xau-unit-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">€/g</button>
+                <button type="button" data-xau-unit="usd_oz" class="xau-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">$/oz</button>
               </div>
               <span id="xauAlarmBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">
                 Status: OK
@@ -507,7 +1171,7 @@
                   <button type="button" data-range="1m" class="xau-range-btn w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">Mesec</button>
                   <button type="button" data-range="3m" class="xau-range-btn w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">3 meseca</button>
                   <button type="button" data-range="6m" class="xau-range-btn w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">6 meseci</button>
-                  <button type="button" data-range="1y" class="xau-range-btn col-span-3 w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">Godina (12 meseci)</button>
+                  <button type="button" data-range="1y" class="xau-range-btn col-span-3 w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">Godina</button>
                 </div>
                 <div class="flex items-center justify-end">
                   <button type="button" data-chart-inspect="xauRangeChart" aria-pressed="false" title="Uključi/isključi očitavanje vrednosti tačaka"
@@ -537,8 +1201,8 @@
             </div>
             <div class="flex items-center gap-2">
               <div class="inline-flex rounded-xl bg-[#041029] border border-blue-800/70 p-0.5 text-[12px] font-bold">
-                <button type="button" data-xag-unit="usd_oz" class="xag-unit-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-950 transition">$/oz</button>
-                <button type="button" data-xag-unit="eur_g" class="xag-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">€/g</button>
+                <button type="button" data-xag-unit="eur_g" class="xag-unit-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-950 transition">€/g</button>
+                <button type="button" data-xag-unit="usd_oz" class="xag-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">$/oz</button>
               </div>
               <span id="xagAlarmBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">
                 Status: OK
@@ -600,7 +1264,7 @@
                   <button type="button" data-range="1m" class="xag-range-btn w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">Mesec</button>
                   <button type="button" data-range="3m" class="xag-range-btn w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">3 meseca</button>
                   <button type="button" data-range="6m" class="xag-range-btn w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">6 meseci</button>
-                  <button type="button" data-range="1y" class="xag-range-btn col-span-3 w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">Godina (12 meseci)</button>
+                  <button type="button" data-range="1y" class="xag-range-btn col-span-3 w-full px-2 py-1.5 rounded-lg text-[12px] font-semibold text-center bg-slate-900/80 text-slate-300 hover:text-white transition">Godina</button>
                 </div>
                 <div class="flex items-center justify-end">
                   <button type="button" data-chart-inspect="xagRangeChart" aria-pressed="false" title="Uključi/isključi očitavanje vrednosti tačaka"
@@ -675,8 +1339,8 @@
         <div id="chart3gPanelXau" class="space-y-3">
           <div class="flex items-start justify-between gap-3">
             <div class="inline-flex items-center rounded-xl bg-slate-900/90 border border-amber-400/25 p-0.5 text-[11px] font-semibold">
-              <button type="button" data-xau3g-unit="usd_oz" class="xau-3g-unit-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">$/oz</button>
-              <button type="button" data-xau3g-unit="eur_g" class="xau-3g-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">€/g</button>
+              <button type="button" data-xau3g-unit="eur_g" class="xau-3g-unit-btn px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 transition">€/g</button>
+              <button type="button" data-xau3g-unit="usd_oz" class="xau-3g-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">$/oz</button>
             </div>
             <div class="text-right text-[11px] sm:text-xs space-y-1 tabular-nums whitespace-nowrap pt-0.5">
               <div class="text-amber-300">Trenutna: <span id="xau3gCurrentLabel" class="font-bold">3.781,81 $</span></div>
@@ -700,8 +1364,8 @@
         <div id="chart3gPanelXag" class="space-y-3 hidden">
           <div class="flex items-start justify-between gap-3">
             <div class="inline-flex items-center rounded-xl bg-slate-900/90 border border-slate-400/25 p-0.5 text-[11px] font-semibold">
-              <button type="button" data-xag3g-unit="usd_oz" class="xag-3g-unit-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-950 transition">$/oz</button>
-              <button type="button" data-xag3g-unit="eur_g" class="xag-3g-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">€/g</button>
+              <button type="button" data-xag3g-unit="eur_g" class="xag-3g-unit-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-950 transition">€/g</button>
+              <button type="button" data-xag3g-unit="usd_oz" class="xag-3g-unit-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">$/oz</button>
             </div>
             <div class="text-right text-[11px] sm:text-xs space-y-1 tabular-nums whitespace-nowrap pt-0.5">
               <div class="text-slate-100">Trenutna: <span id="xag3gCurrentLabel" class="font-bold">45,62 $</span></div>
@@ -810,9 +1474,9 @@
       <div class="text-center space-y-2.5 pb-4 border-b border-slate-800/80">
         <div class="space-y-1.5">
           <h3 class="text-lg font-extrabold uppercase tracking-[0.24em] text-amber-300 pl-[0.24em]">TRGOVCI</h3>
-          <div class="w-28 h-0.5 mx-auto rounded-full bg-gradient-to-r from-transparent via-amber-400/90 to-transparent shadow-[0_0_10px_rgba(251,191,36,0.45)]"></div>
+          <div class="dealer-gold-divider w-28 h-0.5 mx-auto rounded-full bg-gradient-to-r from-transparent via-amber-400/90 to-transparent shadow-[0_0_10px_rgba(251,191,36,0.45)]"></div>
         </div>
-        <div class="text-xs font-medium text-slate-300">Cene investicionih proizvoda u Srbiji (RSD)</div>
+        <div id="dealerSubtitle" class="text-xs font-medium text-slate-300">Cene investicionih proizvoda u Srbiji (RSD)</div>
         <div class="flex flex-col items-center gap-1.5 pt-0.5">
           <button id="dealerSyncInfoBtn" type="button" aria-expanded="false" title="Dodirni za objašnjenje dnevnog usklađivanja"
             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 hover:border-emerald-300/60 text-[11px] text-emerald-300/95 font-medium transition cursor-pointer">
@@ -820,7 +1484,7 @@
             <span class="text-[11px] text-emerald-200/80 font-bold" aria-hidden="true">ⓘ</span>
           </button>
           <div id="dealerSyncInfoToast" class="hidden max-w-md rounded-xl bg-slate-900/95 border border-emerald-400/30 px-3.5 py-2 text-[11px] text-slate-200 leading-relaxed shadow-lg">
-            Cene trgovaca se automatski osvežavaju <strong class="text-emerald-300">4× dnevno</strong> (09, 13, 17 i 21h). Ako si oflajn, zadržavaju se poslednje sačuvane prave cene bez procene.
+            Cene trgovaca se automatski osvežavaju <strong class="text-emerald-300">4× dnevno</strong> (09, 13, 17 i 21h).
           </div>
         </div>
       </div>
@@ -1033,21 +1697,21 @@
   </div>
 
   <!-- Modal: Lozinka (123) i Portfolio Kalkulator -->
-  <div id="calcModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
-    <div class="w-full max-w-lg bg-[#071a3d] border border-amber-400/35 rounded-3xl shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-blue-700/50 bg-gradient-to-r from-slate-950/70 via-blue-950/60 to-slate-950/70">
+  <div id="calcModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-4">
+    <div class="w-full max-w-lg bg-gradient-to-b from-[#102956] via-[#0c2147] to-[#091a38] border border-amber-300/90 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-amber-400/45 bg-[#0c2045]/90">
         <div class="flex items-center gap-3">
-          <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center shrink-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-sm shadow-amber-300"></span>
+          <div class="w-9 h-9 rounded-xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-amber-200 to-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"></span>
           </div>
           <div class="leading-tight">
-            <h3 class="text-base sm:text-lg font-black uppercase tracking-[0.2em] text-amber-300">PORTFOLIO</h3>
-            <div class="text-[13px] uppercase tracking-[0.22em] text-slate-300 font-semibold mt-0.5">Kalkulator</div>
+            <h3 class="text-base sm:text-lg font-black uppercase tracking-[0.22em] text-amber-300">PORTFOLIO</h3>
+            <div class="text-[11px] uppercase tracking-[0.24em] text-slate-300 font-semibold mt-0.5">Kalkulator vrednosti</div>
           </div>
         </div>
         <div class="flex items-center gap-1.5">
           <button id="btnChangePinToggle" type="button" title="Promeni lozinku" aria-label="Promeni lozinku"
-            class="hidden w-8 h-8 rounded-lg bg-slate-800/90 border border-amber-400/30 text-amber-300 hover:text-amber-200 hover:border-amber-300/60 flex items-center justify-center transition">
+            class="hidden w-8 h-8 rounded-xl bg-slate-900/90 border border-amber-300/75 text-amber-300 hover:text-amber-200 hover:border-amber-300/80 flex items-center justify-center transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="7.5" cy="15.5" r="4.5"/>
               <path d="M10.8 12.2L20 3"/>
@@ -1056,21 +1720,19 @@
             </svg>
           </button>
           <button id="btnLockCalc" type="button" title="Zaključaj kalkulator" aria-label="Zaključaj kalkulator"
-            class="hidden w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/80 text-slate-300 hover:text-white hover:border-slate-500 flex items-center justify-center transition">
+            class="hidden w-8 h-8 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 flex items-center justify-center transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </button>
-          <button id="btnCloseCalc" type="button" class="w-8 h-8 rounded-full bg-slate-900/80 text-slate-300 hover:text-white flex items-center justify-center transition" aria-label="Zatvori">
-            ✕
-          </button>
+          <button id="btnCloseCalc" type="button" title="Zatvori" class="w-8 h-8 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold transition">✕</button>
         </div>
       </div>
 
       <!-- Ekran za lozinku (postavljanje prvi put ili otključavanje) -->
       <div id="calcLockScreen" class="p-6 space-y-4 text-center">
-        <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 text-amber-300 mx-auto flex items-center justify-center">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-amber-500/10 border border-amber-300/75 text-amber-300 mx-auto flex items-center justify-center shadow-[0_0_20px_rgba(251,191,36,0.12)]">
           <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
           </svg>
@@ -1081,21 +1743,21 @@
         </div>
         <div class="max-w-xs mx-auto space-y-2.5">
           <input id="calcPinInput" type="password" inputmode="numeric" placeholder="Lozinka..."
-            class="w-full bg-[#041029] border border-blue-700/70 rounded-xl px-4 py-2.5 text-center text-white font-bold tracking-widest focus:outline-none focus:border-amber-400" />
+            class="w-full bg-[#0b1f42] border border-amber-300/75 rounded-xl px-4 py-2.5 text-center text-white font-bold tracking-widest focus:outline-none focus:border-amber-400" />
           <input id="calcPinConfirmInput" type="password" inputmode="numeric" placeholder="Potvrdi lozinku..."
-            class="hidden w-full bg-[#041029] border border-blue-700/70 rounded-xl px-4 py-2.5 text-center text-white font-bold tracking-widest focus:outline-none focus:border-amber-400" />
+            class="hidden w-full bg-[#0b1f42] border border-amber-300/75 rounded-xl px-4 py-2.5 text-center text-white font-bold tracking-widest focus:outline-none focus:border-amber-400" />
           <p id="calcPinError" class="text-xs text-rose-400 hidden">Pogrešna lozinka. Pokušaj ponovo.</p>
           <button id="btnUnlockCalc" type="button"
-            class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 hover:opacity-95 transition">
+            class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-400 border-2 border-amber-200/90 shadow-md text-slate-950 hover:opacity-95 transition">
             Otključaj
           </button>
         </div>
       </div>
 
       <!-- Sadržaj kalkulatora (otključano) -->
-      <div id="calcBody" class="hidden p-4 sm:p-5 space-y-3.5 max-h-[82vh] overflow-y-auto tabular-nums">
+      <div id="calcBody" class="hidden p-4 space-y-4 max-h-[82vh] overflow-y-auto tabular-nums">
         <!-- Panel za promenu lozinke -->
-        <div id="calcChangePinDrawer" class="hidden rounded-2xl bg-slate-950/80 border border-amber-400/30 p-3.5 space-y-2.5">
+        <div id="calcChangePinDrawer" class="hidden rounded-2xl bg-slate-950/85 border border-amber-300/75 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Promena lozinke</span>
             <button id="btnCloseChangePin" type="button" class="text-xs text-slate-400 hover:text-white">Zatvori</button>
@@ -1110,172 +1772,119 @@
           </div>
           <div class="flex items-center justify-between gap-2">
             <span id="calcChangePinMsg" class="text-[11px] text-rose-400 hidden"></span>
-            <button id="btnSaveNewPin" type="button" class="ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 hover:opacity-95 transition">
+            <button id="btnSaveNewPin" type="button" class="ml-auto px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-300 to-amber-400 border border-amber-200/70 text-slate-950 hover:opacity-95 transition">
               Sačuvaj lozinku
             </button>
           </div>
         </div>
-        <!-- Redovi po proizvodu -->
-        <div id="calcRowsContainer" class="space-y-2.5"></div>
 
-        <!-- Ukupan pregled -->
-        <div class="bg-gradient-to-b from-slate-900/90 to-[#041029]/95 border border-blue-600/40 rounded-2xl p-4 space-y-3.5 shadow-xl">
-          <div class="space-y-2 border-b border-blue-900/60 pb-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div class="relative">
-                <button id="calcFilterToggleBtn" type="button" aria-expanded="false"
-                  class="w-full flex items-center justify-between gap-2 bg-slate-950/75 border border-blue-700/60 hover:border-amber-400/50 rounded-xl px-3 py-2 text-xs transition">
-                  <span class="text-slate-300 font-semibold whitespace-nowrap">Proizvod:</span>
-                  <span class="inline-flex items-center gap-1.5 font-bold text-white truncate">
-                    <span id="calcFilterSummaryText" class="truncate">Sve (4)</span>
-                    <svg id="calcFilterChev" class="w-3.5 h-3.5 text-amber-300 shrink-0 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                    </svg>
-                  </span>
-                </button>
-
-                <!-- Moderan padajući meni sa štikliranjem (Sve + više proizvoda) -->
-                <div id="calcFilterDrawer" class="slide-panel absolute left-0 right-0 z-40">
-                  <div id="calcFilterPills" class="mt-1.5 bg-[#061838]/95 backdrop-blur-xl border border-amber-400/40 rounded-2xl p-2 space-y-1.5 shadow-2xl shadow-black/70">
-                    <button type="button" data-filter="all" class="calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition">
-                      <span>☑ Sve</span>
-                    </button>
-                    <div class="h-px bg-blue-800/60 my-0.5"></div>
-                    <button type="button" data-filter="au5" class="calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>☑ Zlato 5 g</span>
-                    </button>
-                    <button type="button" data-filter="au10" class="calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>☑ Zlato 10 g</span>
-                    </button>
-                    <button type="button" data-filter="au1oz" class="calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>☑ Zlato 1 oz</span>
-                    </button>
-                    <button type="button" data-filter="ag1oz" class="calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>☑ Srebrnjak 1 oz</span>
-                    </button>
-                  </div>
+        <!-- Objedinjena gornja kartica (3 simetrična reda u jednom zaokruženom okviru) -->
+        <div class="rounded-3xl bg-gradient-to-b from-[#0d244d]/95 via-[#0a1e40]/95 to-[#081733]/95 border border-amber-300/75 shadow-[0_12px_32px_rgba(0,0,0,0.45)] divide-y divide-amber-300/20 tabular-nums relative z-30">
+          <!-- 1. Simetrična 2x1 traka sa padajućim menijima -->
+          <div class="grid grid-cols-2 divide-x divide-amber-300/20 relative z-30">
+            <!-- Padajući meni: Filter stavki -->
+            <div class="relative">
+              <button id="calcFilterToggleBtn" type="button" aria-expanded="false"
+                class="w-full text-left rounded-tl-3xl hover:bg-white/[0.04] px-3.5 py-2.5 transition">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Filter stavki</div>
+                <div class="mt-0.5 flex items-center justify-between gap-1">
+                  <span id="calcFilterSummaryText" class="text-[11px] font-bold uppercase tracking-wide text-white truncate">UKUPNO (4)</span>
+                  <span id="calcFilterChev" class="text-[11px] text-amber-300 transition-transform duration-200">▾</span>
                 </div>
-              </div>
-
-              <div class="relative">
-                <button id="calcCompareToggleBtn" type="button" aria-expanded="false"
-                  class="w-full flex items-center justify-between gap-2 bg-slate-950/75 border border-blue-700/60 hover:border-amber-400/50 rounded-xl px-3 py-2 text-xs transition">
-                  <span class="text-slate-300 font-semibold whitespace-nowrap">Obračun po:</span>
-                  <span class="inline-flex items-center gap-1.5 font-bold text-amber-300 truncate">
-                    <span id="calcCompareSummaryText" class="truncate">Berza (spot)</span>
-                    <svg id="calcCompareChev" class="w-3.5 h-3.5 text-amber-300 shrink-0 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                    </svg>
-                  </span>
-                </button>
-
-                <!-- Identičan moderan padajući meni za Obračun po -->
-                <div id="calcCompareDrawer" class="slide-panel absolute left-0 right-0 z-40">
-                  <div id="calcComparePills" class="mt-1.5 bg-[#061838]/95 backdrop-blur-xl border border-amber-400/40 rounded-2xl p-2 space-y-1.5 shadow-2xl shadow-black/70">
-                    <button type="button" data-source="spot" class="compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition">
-                      <span>● Berza (spot)</span>
-                    </button>
-                    <button type="button" data-source="gaga" class="compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>○ Gaga</span>
-                    </button>
-                    <button type="button" data-source="zs" class="compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>○ Zlatni Standard</span>
-                    </button>
-                    <button type="button" data-source="tavex" class="compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>○ Tavex</span>
-                    </button>
-                    <button type="button" data-source="as" class="compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold border transition">
-                      <span>○ Zlatara AS</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Veća i jasnija Specifikacija -->
-          <div class="bg-slate-950/65 border border-blue-800/60 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-900/50 pb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Specifikacija</span>
-              <span id="calcSpecWeights" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-400/30">Au: 0 g · Ag: 0 g</span>
-            </div>
-            <div class="flex items-center justify-between text-[13px] uppercase tracking-wider text-slate-400 px-1">
-              <span>Proizvod i količina</span>
-              <span>Trenutno / Plaćeno</span>
-            </div>
-            <div id="calcSpecList" class="space-y-1.5 text-xs sm:text-sm"></div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 text-xs border-b border-blue-900/60 pb-3 tabular-nums">
-            <div class="min-w-0 flex flex-col items-start text-left">
-              <div class="text-slate-400">Trenutna vrednost</div>
-              <div id="calcValRsd" class="text-[13px] sm:text-base font-bold tracking-tight text-white mt-0.5 whitespace-nowrap">0 RSD</div>
-              <div class="mt-0.5 flex flex-col items-start text-[13px] text-slate-300 leading-snug">
-                <span id="calcValEur" class="whitespace-nowrap">0,00 €</span>
-                <span id="calcValUsd" class="whitespace-nowrap">0,00 $</span>
-              </div>
-            </div>
-            <div class="min-w-0 flex flex-col items-end text-right">
-              <div class="text-slate-400">Ukupno plaćeno</div>
-              <div id="calcCostRsd" class="text-[13px] sm:text-base font-bold tracking-tight text-slate-200 mt-0.5 whitespace-nowrap">0 RSD</div>
-              <div class="mt-0.5 flex flex-col items-end text-[13px] text-slate-400 leading-snug">
-                <span id="calcCostEur" class="whitespace-nowrap">0,00 €</span>
-                <span id="calcCostUsd" class="whitespace-nowrap">0,00 $</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Plus / Minus sa kliznim pregledom šta je obeleženo -->
-          <div id="calcPnLBox" class="rounded-xl p-3 bg-slate-900/60 border border-blue-800/50 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Plus / Minus</span>
-              <span id="calcPnlPct" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300">0,00%</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center">
-              <div class="bg-slate-950/50 rounded-lg py-1.5 px-1">
-                <div class="text-[12px] text-slate-400">RSD</div>
-                <div id="calcPnlRsd" class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5">0 RSD</div>
-              </div>
-              <div class="bg-slate-950/50 rounded-lg py-1.5 px-1">
-                <div class="text-[12px] text-slate-400">EUR</div>
-                <div id="calcPnlEur" class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5">0,00 €</div>
-              </div>
-              <div class="bg-slate-950/50 rounded-lg py-1.5 px-1">
-                <div class="text-[12px] text-slate-400">USD</div>
-                <div id="calcPnlUsd" class="text-xs sm:text-sm font-bold text-slate-200 mt-0.5">0,00 $</div>
-              </div>
-            </div>
-
-            <div class="pt-1 border-t border-blue-900/40">
-              <button id="pnlSpecToggleBtn" type="button" aria-expanded="false"
-                class="w-full flex items-center justify-between text-[13px] font-semibold text-slate-300 hover:text-white py-1 transition">
-                <span>Obeleženo u obračunu (<span id="pnlSpecCount">4</span>)</span>
-                <svg id="pnlSpecChev" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                </svg>
               </button>
-              <div id="pnlSpecDrawer" class="slide-panel">
-                <div id="pnlSpecList" class="pt-1.5 space-y-1 text-[13px]"></div>
+              <div id="calcFilterDrawer" class="hidden absolute left-0 min-w-full w-max max-w-[230px] top-full mt-1.5 rounded-2xl bg-[#102854]/98 backdrop-blur-xl border border-amber-300/75 shadow-[0_16px_40px_rgba(0,0,0,0.75)] p-1.5 space-y-1 z-40">
+                <div id="calcFilterPills" class="space-y-1">
+                  <button type="button" data-filter="all" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-filter="au5" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-filter="au10" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-filter="au1oz" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-filter="ag1oz" class="calc-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Padajući meni: Izvor cene -->
+            <div class="relative">
+              <button id="calcCompareToggleBtn" type="button" aria-expanded="false"
+                class="w-full text-left rounded-tr-3xl hover:bg-white/[0.04] px-3.5 py-2.5 transition">
+                <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Izvor cene</div>
+                <div class="mt-0.5 flex items-center justify-between gap-1">
+                  <span id="calcCompareSummaryText" class="text-[11px] font-bold uppercase tracking-wide text-emerald-300 truncate">BERZA (SPOT)</span>
+                  <span id="calcCompareChev" class="text-[11px] text-emerald-300 transition-transform duration-200">▾</span>
+                </div>
+              </button>
+              <div id="calcCompareDrawer" class="hidden absolute right-0 min-w-full w-max max-w-[230px] top-full mt-1.5 rounded-2xl bg-[#102854]/98 backdrop-blur-xl border border-amber-300/75 shadow-[0_16px_40px_rgba(0,0,0,0.75)] p-1.5 space-y-1 z-40">
+                <div id="calcComparePills" class="space-y-1">
+                  <button type="button" data-source="spot" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-source="gaga" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-source="zs" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-source="tavex" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                  <button type="button" data-source="as" class="compare-pill w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap gap-2 text-left"></button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Poređenje sa otkupnim cenama srpskih trgovaca -->
-          <div class="pt-1 space-y-1.5">
-            <div id="calcBuybackTitle" class="text-[13px] font-semibold uppercase tracking-wider text-sky-300">Otkup danas — za: Sve ukupno</div>
-            <div id="calcDealerBuybackList" class="space-y-1.5 text-xs"></div>
+          <!-- 2. Glavni finansijski pregled (RSD + diskretno EUR, bez USD) -->
+          <div class="grid grid-cols-2 divide-x divide-amber-300/20">
+            <div class="px-3.5 py-3 text-center flex flex-col justify-center bg-gradient-to-br from-amber-400/10 to-transparent">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Vrednost danas</div>
+              <div id="calcValRsd" class="text-lg sm:text-xl font-black text-white mt-1 leading-tight">0 RSD</div>
+              <div id="calcValEur" class="text-[11px] font-semibold text-slate-400 mt-1">≈ 0,00 €</div>
+            </div>
+            <div class="px-3.5 py-3 text-center flex flex-col justify-center">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Uloženo</div>
+              <div id="calcCostRsd" class="text-lg sm:text-xl font-black text-slate-100 mt-1 leading-tight">0 RSD</div>
+              <div id="calcCostEur" class="text-[11px] font-semibold text-slate-400 mt-1">≈ 0,00 €</div>
+            </div>
           </div>
 
-          <div class="pt-2 border-t border-blue-900/50 flex justify-end">
-            <button id="btnResetCalc" type="button"
-              class="px-3 py-1.5 rounded-xl text-[13px] font-semibold bg-slate-900/80 border border-rose-500/30 text-rose-300 hover:bg-rose-500/15 transition">
-              Resetuj vrednosti
-            </button>
+          <!-- 3. Ukupan rezultat -->
+          <div id="calcPnLBox" class="rounded-b-3xl bg-slate-900/40 px-4 py-3 flex items-center justify-between gap-3">
+            <div>
+              <div id="calcPnlLabel" class="text-[10px] font-bold uppercase tracking-wider text-slate-300">Ukupan rezultat</div>
+              <div id="calcPnlPct" class="text-2xl font-black text-slate-200 leading-none mt-1">0,0%</div>
+            </div>
+            <div class="text-right">
+              <div id="calcPnlRsd" class="text-base sm:text-lg font-extrabold text-slate-200">0 RSD</div>
+              <div id="calcPnlEur" class="text-[11px] font-semibold text-slate-400 mt-0.5">0,00 €</div>
+            </div>
           </div>
+        </div>
+
+        <!-- 3. Jedinstvena lista: Moje stavke -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              Moje stavke
+            </span>
+            <span id="calcSpecWeights" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/12 border border-amber-400/30 text-amber-200 tabular-nums">Au: 0,0 g · Ag: 0,0 g</span>
+          </div>
+          <div id="calcRowsContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- 4. Otkup danas po trgovcima -->
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+              Otkup danas
+            </span>
+            <span id="calcBuybackFilterLabel" class="text-[11px] text-slate-400 truncate max-w-[180px]">Ukupno</span>
+          </div>
+          <div id="calcDealerBuybackList" class="space-y-1.5 tabular-nums"></div>
+        </div>
+
+        <!-- 5. Diskretan Reset na dnu -->
+        <div class="pt-2 flex justify-center">
+          <button id="btnResetCalc" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold border border-amber-300/75 text-slate-300 hover:text-rose-300 hover:border-rose-400/60 hover:bg-rose-500/10 transition">
+            Resetuj unose u kalkulatoru
+          </button>
         </div>
       </div>
     </div>
   </div>
+
+  
 
   <script>
     const STORAGE_KEY = 'zlato_srebro_state_v1';
@@ -1489,13 +2098,13 @@
               DEALER_DATA[k] = baseList.map((baseRow) => {
                 const match = savedList.find((r) => r && r.id === baseRow.id);
                 if (!match) return { ...baseRow };
-                const sell = match.sell === null ? null : Number(match.sell);
-                const buy = match.buy === null ? null : Number(match.buy);
+                const sell = Number(match.sell);
+                const buy = Number(match.buy);
                 return {
                   ...baseRow,
                   ...match,
-                  sell: match.sell === null ? null : (Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell),
-                  buy: match.buy === null ? null : (Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy)
+                  sell: Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell,
+                  buy: Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy
                 };
               });
             }
@@ -1520,13 +2129,15 @@
       emerald: 'linear-gradient(135deg, #052e2b 0%, #0d5c50 50%, #031c1a 100%)',
       purple: 'linear-gradient(135deg, #1e103d 0%, #3b1d70 50%, #120926 100%)',
       burgundy: 'linear-gradient(135deg, #360b1c 0%, #631433 50%, #210611 100%)',
-      bronze: 'linear-gradient(135deg, #2b1e08 0%, #52390e 50%, #1a1204 100%)',
-      anthracite: 'linear-gradient(135deg, #090d16 0%, #182235 50%, #05070c 100%)'
+      bronze: 'linear-gradient(135deg, #5c3d08 0%, #a16207 50%, #3d2704 100%)',
+      anthracite: 'linear-gradient(135deg, #090d16 0%, #182235 50%, #05070c 100%)',
+      snow: 'linear-gradient(135deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%)'
     };
 
     function applyBgTheme(key) {
       if (!BG_PALETTE[key]) return;
       document.getElementById('appBody').style.background = BG_PALETTE[key];
+      document.body.classList.toggle('theme-snow', key === 'snow');
       document.querySelectorAll('.theme-btn').forEach((b) => {
         const active = b.dataset.theme === key;
         b.classList.toggle('border-amber-300', active);
@@ -1542,7 +2153,7 @@
       const btn = document.getElementById('paletteToggleBtn');
       const isOpen = drawer.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(isOpen));
-      gear.style.transform = isOpen ? 'scale(1.12)' : 'scale(1)';
+      gear.style.transform = isOpen ? 'rotate(45deg) scale(1.08)' : 'rotate(0deg) scale(1)';
     });
 
     document.getElementById('reminderToggleBtn').addEventListener('click', () => {
@@ -1580,7 +2191,80 @@
       });
     }
 
+    function updateChartsTheme(isLight) {
+      const tickColor = isLight ? '#334155' : '#94a3b8';
+      const legendColor = isLight ? '#0f172a' : '#cbd5e1';
+      const gridColor = isLight ? 'rgba(100, 116, 139, 0.22)' : 'rgba(148, 163, 184, 0.1)';
+      const keys = ['goldChart', 'silverChart', 'xauRangeChart', 'xagRangeChart', 'forecastChart'];
+      keys.forEach((key) => {
+        let ch = null;
+        try {
+          ch = (typeof getChartInstanceByKey === 'function') ? getChartInstanceByKey(key) : null;
+        } catch (e) {
+          ch = null;
+        }
+        if (!ch || !ch.options) return;
+        if (ch.options.plugins && ch.options.plugins.legend && ch.options.plugins.legend.labels) {
+          ch.options.plugins.legend.labels.color = legendColor;
+        }
+        if (ch.options.scales) {
+          if (ch.options.scales.x) {
+            if (ch.options.scales.x.ticks) ch.options.scales.x.ticks.color = tickColor;
+            if (ch.options.scales.x.grid) ch.options.scales.x.grid.color = gridColor;
+          }
+          if (ch.options.scales.y) {
+            if (ch.options.scales.y.ticks) ch.options.scales.y.ticks.color = tickColor;
+            if (ch.options.scales.y.grid) ch.options.scales.y.grid.color = gridColor;
+          }
+        }
+        if (ch.data && Array.isArray(ch.data.datasets)) {
+          ch.data.datasets.forEach((ds, idx) => {
+            if (idx === 0) {
+              if (key === 'goldChart' || key === 'xauRangeChart') {
+                ds.borderColor = isLight ? '#b45309' : '#fbbf24';
+                ds.backgroundColor = isLight ? 'rgba(217, 119, 6, 0.16)' : 'rgba(251, 191, 36, 0.12)';
+              } else if (key === 'silverChart' || key === 'xagRangeChart') {
+                ds.borderColor = isLight ? '#334155' : '#cbd5e1';
+                ds.backgroundColor = isLight ? 'rgba(51, 65, 85, 0.15)' : 'rgba(203, 213, 225, 0.12)';
+              }
+            } else if (ds.label && ds.label.startsWith('Prosek')) {
+              ds.borderColor = isLight ? '#0284c7' : '#38bdf8';
+            } else if (ds.label && ds.label.startsWith('Medijana')) {
+              ds.borderColor = isLight ? '#5b21b6' : '#c084fc';
+              ds.borderWidth = isLight ? 2.2 : 1.5;
+            }
+          });
+        }
+        ch.update('none');
+      });
+    }
+
+    function applyColorMode(modeKey) {
+      const isLight = modeKey === 'light';
+      document.body.classList.toggle('ui-light', isLight);
+      document.querySelectorAll('.color-mode-btn').forEach((b) => {
+        const active = b.dataset.colorMode === (isLight ? 'light' : 'dark');
+        b.classList.toggle('border-amber-300', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-slate-700', !active);
+        b.classList.toggle('text-slate-300', !active);
+      });
+      try { localStorage.setItem('zsi_color_mode', isLight ? 'light' : 'dark'); } catch (e) {}
+      updateChartsTheme(isLight);
+    }
+
+    const colorModePickerEl = document.getElementById('colorModePicker');
+    if (colorModePickerEl) {
+      colorModePickerEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.color-mode-btn');
+        if (!btn) return;
+        applyColorMode(btn.dataset.colorMode);
+      });
+    }
+    try { applyColorMode(localStorage.getItem('zsi_color_mode') || 'dark'); } catch (e) { applyColorMode('dark'); }
+
     try {
+      
       const savedTheme = localStorage.getItem('zsi_bg_theme');
       if (savedTheme && BG_PALETTE[savedTheme]) applyBgTheme(savedTheme);
       const savedUiStyle = localStorage.getItem('zsi_ui_style');
@@ -1615,6 +2299,14 @@
       });
       if (targetView === 'macro' && typeof setMacroDrawerOpen === 'function') {
         setMacroDrawerOpen(true);
+      }
+      if (targetView === 'charts' || targetView === 'all') {
+        setTimeout(() => {
+          try { if (typeof goldChart !== 'undefined' && goldChart) goldChart.resize(); } catch (err) {}
+          try { if (typeof silverChart !== 'undefined' && silverChart) silverChart.resize(); } catch (err) {}
+          try { if (typeof xauRangeChartInstance !== 'undefined' && xauRangeChartInstance) xauRangeChartInstance.resize(); } catch (err) {}
+          try { if (typeof xagRangeChartInstance !== 'undefined' && xagRangeChartInstance) xagRangeChartInstance.resize(); } catch (err) {}
+        }, 60);
       }
     });
 
@@ -1652,12 +2344,10 @@
 
       const container = document.getElementById('dealerTableBody');
       container.innerHTML = rows.map((row) => {
-        const hasSell = Number.isFinite(row.sell) && row.sell > 0;
-        const hasBuy = Number.isFinite(row.buy) && row.buy > 0;
-        const spread = hasSell && hasBuy ? row.sell - row.buy : null;
+        const spread = Number.isFinite(row.sell) && Number.isFinite(row.buy) ? row.sell - row.buy : null;
         const spreadPct = spread !== null && row.sell > 0 ? (spread / row.sell) * 100 : null;
-        const isBestSell = minSell !== null && hasSell && row.sell === minSell;
-        const isBestBuy = maxBuy !== null && hasBuy && row.buy === maxBuy;
+        const isBestSell = minSell !== null && row.sell === minSell;
+        const isBestBuy = maxBuy !== null && row.buy === maxBuy;
 
         const badges = [];
         if (isBestSell) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Najniža<br>prodajna</span>');
@@ -1677,10 +2367,12 @@
             </div>
             <div class="shrink-0 flex flex-col items-end gap-1 tabular-nums">
               <div class="w-[140px] sm:w-[168px] rounded-lg border ${isBestSell ? 'border-emerald-400/55 bg-emerald-500/12 text-emerald-300 shadow-inner shadow-emerald-500/10' : 'border-slate-700/85 bg-[#040f24]/90 text-white'} px-2.5 py-0.5 flex items-baseline justify-end gap-1">
-                ${hasSell ? `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.sell, 0)}</span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>` : `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-400">-</span>`}
+                <span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.sell, 0)}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>
               </div>
               <div class="w-[140px] sm:w-[168px] rounded-lg border ${isBestBuy ? 'border-sky-400/55 bg-sky-500/12 text-sky-300 shadow-inner shadow-sky-500/10' : 'border-slate-700/85 bg-[#040f24]/90 text-slate-100'} px-2.5 py-0.5 flex items-baseline justify-end gap-1">
-                ${hasBuy ? `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.buy, 0)}</span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>` : `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight text-slate-400">-</span>`}
+                <span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.buy, 0)}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>
               </div>
               <div class="w-[140px] sm:w-[168px] rounded-lg border border-slate-800/90 bg-slate-950/75 px-2.5 py-0.5 text-right text-[11px] font-semibold text-slate-300">
                 ${spread !== null ? `${fmtNum(spread, 0)} RSD <span class="text-slate-400 font-normal">(${fmtNum(spreadPct, 1)}%)</span>` : '—'}
@@ -1739,8 +2431,8 @@
       renderDealers();
     });
 
-    let xau3gUnitMode = 'usd_oz';
-    let xag3gUnitMode = 'usd_oz';
+    let xau3gUnitMode = 'eur_g';
+    let xag3gUnitMode = 'eur_g';
 
     function to3gDisplay(usdPerOz, mode) {
       if (mode === 'eur_g') {
@@ -1977,10 +2669,10 @@
     });
     applyChartInspectMode(forecastChart, 'forecastChart');
 
-    let xauUnitMode = 'usd_oz';
+    let xauUnitMode = 'eur_g';
     let xauChartRange = '1d';
     let xauRangeChartInstance = null;
-    let xagUnitMode = 'usd_oz';
+    let xagUnitMode = 'eur_g';
     let xagChartRange = '1d';
     let xagRangeChartInstance = null;
 
@@ -2011,6 +2703,21 @@
       if (prevDisp) prevDisp.value = fmtNum(toXagDisplayVal(prevOz, eurUsd), 2);
     }
 
+    function buildRolling24hLabels() {
+      const now = new Date();
+      const offsets = [24, 18, 12, 8, 4, 2, 1];
+      const labels = offsets.map((h) => {
+        const d = new Date(now.getTime() - h * 3600 * 1000);
+        const hh = String(d.getHours()).padStart(2, '0');
+        const isYesterday = d.getDate() !== now.getDate() || d.getMonth() !== now.getMonth();
+        return isYesterday ? `Juče ${hh}:00` : `${hh}:00`;
+      });
+      const nowHH = String(now.getHours()).padStart(2, '0');
+      const nowMM = String(now.getMinutes()).padStart(2, '0');
+      labels.push(`Sad (${nowHH}:${nowMM})`);
+      return labels;
+    }
+
     function buildXagRangeSeries(rangeKey) {
       const eurUsd = parseFloat(document.getElementById('eurUsd').value) || 1.084;
       const curOz = parseFloat(document.getElementById('xagCurrent').value) || 45.62;
@@ -2018,14 +2725,15 @@
       const conv = (v) => toXagDisplayVal(v, eurUsd);
 
       if (rangeKey === '1d') {
-        const labels = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', 'Sad'];
+        const labels = buildRolling24hLabels();
         const pts = [
           prevOz,
-          prevOz * 0.998 + curOz * 0.002,
-          prevOz * 0.996 + curOz * 0.004 - 0.08,
-          prevOz * 0.4 + curOz * 0.6 + 0.06,
-          prevOz * 0.25 + curOz * 0.75 - 0.04,
-          prevOz * 0.1 + curOz * 0.9 + 0.03,
+          prevOz * 0.92 + curOz * 0.08 - 0.05,
+          prevOz * 0.72 + curOz * 0.28 + 0.04,
+          prevOz * 0.50 + curOz * 0.50 - 0.06,
+          prevOz * 0.30 + curOz * 0.70 + 0.05,
+          prevOz * 0.15 + curOz * 0.85 - 0.02,
+          prevOz * 0.06 + curOz * 0.94 + 0.02,
           curOz
         ];
         return { labels, data: pts.map(conv) };
@@ -2153,14 +2861,15 @@
       const conv = (v) => toXauDisplayVal(v, eurUsd);
 
       if (rangeKey === '1d') {
-        const labels = ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', 'Sad'];
+        const labels = buildRolling24hLabels();
         const pts = [
           prevOz,
-          prevOz * 0.999 + curOz * 0.001,
-          prevOz * 0.997 + curOz * 0.003 - 2.5,
-          prevOz * 0.4 + curOz * 0.6 + 1.8,
-          prevOz * 0.25 + curOz * 0.75 - 1.2,
-          prevOz * 0.1 + curOz * 0.9 + 0.9,
+          prevOz * 0.92 + curOz * 0.08 - 1.8,
+          prevOz * 0.72 + curOz * 0.28 + 1.4,
+          prevOz * 0.50 + curOz * 0.50 - 2.1,
+          prevOz * 0.30 + curOz * 0.70 + 1.6,
+          prevOz * 0.15 + curOz * 0.85 - 0.8,
+          prevOz * 0.06 + curOz * 0.94 + 0.5,
           curOz
         ];
         return { labels, data: pts.map(conv) };
@@ -2566,6 +3275,10 @@
       }
       update3gHorizonButtons();
       applyRefLines();
+      setTimeout(() => {
+        try { if (isXau && typeof goldChart !== 'undefined' && goldChart) goldChart.resize(); } catch (err) {}
+        try { if (!isXau && typeof silverChart !== 'undefined' && silverChart) silverChart.resize(); } catch (err) {}
+      }, 40);
       if (card) {
         card.className = isXau
           ? 'lg:col-span-2 bg-slate-950/55 backdrop-blur-md border border-amber-400/30 rounded-2xl p-5 space-y-3.5 shadow-xl shadow-black/20 transition-colors duration-300'
@@ -2578,7 +3291,7 @@
       }
       if (tXag) {
         tXag.className = !isXau
-          ? 'inline-flex items-center justify-center p-1.5 rounded-full bg-slate-300/20 ring-2 ring-slate-300/70 shadow-sm transition shrink-0'
+          ? 'inline-flex items-center justify-center p-1.5 rounded-full bg-slate-200/30 border-2 border-slate-100 ring-2 ring-slate-300/80 shadow-[0_0_14px_rgba(226,232,240,0.45)] opacity-100 transition shrink-0'
           : 'inline-flex items-center justify-center p-1.5 rounded-full bg-slate-900/60 ring-1 ring-slate-600/40 opacity-65 hover:opacity-100 transition shrink-0';
       }
       requestAnimationFrame(() => {
@@ -2722,7 +3435,128 @@
       ch.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
     });
 
+    const RATIO_ALARM_KEY = 'zsi_ratio_alarm_v1';
+    let ratioAlarmState = { enabled: false, min: 75, max: 90, lastAlertType: '' };
+    try {
+      const rawRatio = localStorage.getItem(RATIO_ALARM_KEY);
+      if (rawRatio) {
+        const parsedRatio = JSON.parse(rawRatio);
+        ratioAlarmState = {
+          enabled: Boolean(parsedRatio.enabled),
+          min: Number.isFinite(Number(parsedRatio.min)) ? Number(parsedRatio.min) : 75,
+          max: Number.isFinite(Number(parsedRatio.max)) ? Number(parsedRatio.max) : 90,
+          lastAlertType: ''
+        };
+      }
+    } catch (e) {}
+
+    function saveRatioAlarmState() {
+      try {
+        localStorage.setItem(RATIO_ALARM_KEY, JSON.stringify({
+          enabled: ratioAlarmState.enabled,
+          min: ratioAlarmState.min,
+          max: ratioAlarmState.max
+        }));
+      } catch (e) {}
+    }
+
+    function renderRatioAlarmUI() {
+      const btn = document.getElementById('ratioAlarmToggleBtn');
+      const minIn = document.getElementById('ratioMinInput');
+      const maxIn = document.getElementById('ratioMaxInput');
+      if (minIn && document.activeElement !== minIn) minIn.value = ratioAlarmState.min;
+      if (maxIn && document.activeElement !== maxIn) maxIn.value = ratioAlarmState.max;
+      if (btn) {
+        btn.textContent = ratioAlarmState.enabled ? 'Alarm: ON' : 'Alarm: OFF';
+        btn.className = ratioAlarmState.enabled
+          ? 'px-2.5 py-1.5 rounded-lg border border-amber-300/80 bg-amber-400/20 text-[11px] font-bold text-amber-200 transition shrink-0'
+          : 'px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-950/90 text-[11px] font-bold text-slate-300 hover:border-amber-400/60 transition shrink-0';
+      }
+    }
+
+    function updateExchangeConsole() {
+      const xau = parseFloat(document.getElementById('xauCurrent')?.value) || 0;
+      const xag = parseFloat(document.getElementById('xagCurrent')?.value) || 0;
+      const ratio = (xau > 0 && xag > 0) ? (xau / xag) : NaN;
+      const ratioStr = Number.isFinite(ratio) ? fmtNum(ratio, 1) : '—';
+      const v1 = document.getElementById('auAgRatioVal');
+      const v2 = document.getElementById('auAgRatioDetail');
+      if (v1) v1.textContent = ratioStr;
+      if (v2) v2.textContent = ratioStr;
+
+      const hintEl = document.getElementById('ratioAlarmStateHint');
+      if (ratioAlarmState.enabled && Number.isFinite(ratio)) {
+        let alertType = '';
+        let alertMsg = '';
+        if (ratio <= ratioAlarmState.min) {
+          alertType = 'min';
+          alertMsg = `Au/Ag RATIO je pao na ${fmtNum(ratio, 1)} (prag ≤ ${fmtNum(ratioAlarmState.min, 1)})`;
+        } else if (ratio >= ratioAlarmState.max) {
+          alertType = 'max';
+          alertMsg = `Au/Ag RATIO je porastao na ${fmtNum(ratio, 1)} (prag ≥ ${fmtNum(ratioAlarmState.max, 1)})`;
+        }
+        if (alertType) {
+          if (hintEl) {
+            hintEl.textContent = alertType === 'min' ? '● Ispod donjeg praga!' : '● Iznad gornjeg praga!';
+            hintEl.className = 'text-[10px] font-bold text-amber-300';
+          }
+          if (ratioAlarmState.lastAlertType !== alertType) {
+            ratioAlarmState.lastAlertType = alertType;
+            const b = document.getElementById('inAppAlarmBanner');
+            const t = document.getElementById('inAppAlarmTitle');
+            const bd = document.getElementById('inAppAlarmBody');
+            if (b && t && bd) {
+              t.textContent = 'Au/Ag RATIO Alarm';
+              bd.textContent = alertMsg;
+              b.classList.remove('hidden');
+            }
+          }
+        } else {
+          ratioAlarmState.lastAlertType = '';
+          if (hintEl) {
+            hintEl.textContent = `Prati: ≤ ${fmtNum(ratioAlarmState.min, 1)} ili ≥ ${fmtNum(ratioAlarmState.max, 1)}`;
+            hintEl.className = 'text-[10px] font-semibold text-emerald-300';
+          }
+        }
+      } else if (hintEl) {
+        hintEl.textContent = 'Ispod min ili iznad max';
+        hintEl.className = 'text-[10px] font-semibold text-slate-400';
+      }
+
+      const now = new Date();
+      const d = now.getUTCDay();
+      const h = now.getUTCHours();
+      const isWeekendClosed = (d === 6) || (d === 5 && h >= 22) || (d === 0 && h < 23);
+      const mEl = document.getElementById('marketSessionDetail');
+      if (mEl) {
+        mEl.textContent = isWeekendClosed ? 'Vikend pauza' : 'Otvoreno';
+        mEl.className = isWeekendClosed
+          ? 'text-xs font-extrabold text-amber-300 mt-0.5'
+          : 'text-xs font-extrabold text-emerald-300 mt-0.5';
+      }
+
+      const eurUsd = parseFloat(document.getElementById('eurUsd')?.value) || 1.084;
+      const eurRsd = parseFloat(document.getElementById('eurRsd')?.value) || 117.02;
+      const xauEurG = (xau > 0 && eurUsd > 0) ? (xau / eurUsd) / TROY_OZ_TO_GRAMS : NaN;
+      const xagEurG = (xag > 0 && eurUsd > 0) ? (xag / eurUsd) / TROY_OZ_TO_GRAMS : NaN;
+      const xauTxt = xau > 0 ? `${fmtNum(xauEurG, 2)} €/g` : '—';
+      const xagTxt = xag > 0 ? `${fmtNum(xagEurG, 2)} €/g` : '—';
+      const mktTxt = isWeekendClosed ? 'TRŽIŠTE: VIKEND PAUZA' : 'TRŽIŠTE: OTVORENO';
+
+      document.querySelectorAll('.ticker-market-text').forEach((el) => { el.textContent = mktTxt; });
+      document.querySelectorAll('.ticker-market-dot').forEach((el) => {
+        el.className = isWeekendClosed
+          ? 'ticker-market-dot w-1.5 h-1.5 rounded-full bg-amber-400'
+          : 'ticker-market-dot w-1.5 h-1.5 rounded-full bg-emerald-400';
+      });
+      document.querySelectorAll('.ticker-xau-text').forEach((el) => { el.textContent = xauTxt; });
+      document.querySelectorAll('.ticker-xag-text').forEach((el) => { el.textContent = xagTxt; });
+      document.querySelectorAll('.ticker-ratio-text').forEach((el) => { el.textContent = ratioStr; });
+      document.querySelectorAll('.ticker-eur-text').forEach((el) => { el.textContent = `${fmtNum(eurRsd, 2)} RSD`; });
+    }
+
     function recalculateAll() {
+      try { updateExchangeConsole(); } catch (e) { console.error(e); }
       try { updateFxTrends(); } catch (e) { console.error(e); }
       try { updateMetal('xau', BASE_PRICES.xau, goldChart); } catch (e) { console.error(e); }
       try { updateMetal('xag', BASE_PRICES.xag, silverChart); } catch (e) { console.error(e); }
@@ -3007,10 +3841,10 @@
     let calcUnlocked = false;
 
     const PORTFOLIO_ITEMS = [
-      { key: 'au5', dealerKey: 'ah5', label: 'Zlato 5 g', metal: 'xau', ozFactor: 5 / TROY_OZ_TO_GRAMS, dot: 'bg-amber-400' },
-      { key: 'au10', dealerKey: 'ah10', label: 'Zlato 10 g', metal: 'xau', ozFactor: 10 / TROY_OZ_TO_GRAMS, dot: 'bg-amber-400' },
-      { key: 'au1oz', dealerKey: 'ah1oz', label: 'Zlato 1 oz', metal: 'xau', ozFactor: 1, dot: 'bg-amber-400' },
-      { key: 'ag1oz', dealerKey: 'phil1oz', label: 'Srebrnjak 1 oz', metal: 'xag', ozFactor: 1, dot: 'bg-slate-300' }
+      { key: 'au5', dealerKey: 'ah5', label: 'Argor-Heraeus 5 g', shortLabel: 'Argor 5 g', metal: 'xau', ozFactor: 5 / TROY_OZ_TO_GRAMS, dot: 'bg-amber-400' },
+      { key: 'au10', dealerKey: 'ah10', label: 'Argor-Heraeus 10 g', shortLabel: 'Argor 10 g', metal: 'xau', ozFactor: 10 / TROY_OZ_TO_GRAMS, dot: 'bg-amber-400' },
+      { key: 'au1oz', dealerKey: 'ah1oz', label: 'Argor-Heraeus 1 oz', shortLabel: 'Argor 1 oz', metal: 'xau', ozFactor: 1, dot: 'bg-amber-400' },
+      { key: 'ag1oz', dealerKey: 'phil1oz', label: 'Filharmonija 1 oz', shortLabel: 'Filharmonija 1 oz', metal: 'xag', ozFactor: 1, dot: 'bg-slate-300' }
     ];
 
     function emptySlots() {
@@ -3023,6 +3857,20 @@
       au1oz: emptySlots(),
       ag1oz: emptySlots()
     };
+
+    const visibleSlotsCount = { au5: 1, au10: 1, au1oz: 1, ag1oz: 1 };
+    const openItemDrawers = new Set();
+    const openDealerSpec = new Set();
+
+    function syncVisibleSlotsCount() {
+      PORTFOLIO_ITEMS.forEach(({ key }) => {
+        let lastUsed = 0;
+        portfolioState[key].forEach((sl, i) => {
+          if (sl.qty > 0 || sl.paid > 0 || sl.locked) lastUsed = i;
+        });
+        visibleSlotsCount[key] = Math.max(visibleSlotsCount[key] || 1, lastUsed + 1);
+      });
+    }
 
     function loadCalcState() {
       try {
@@ -3039,6 +3887,7 @@
             }));
           }
         });
+        syncVisibleSlotsCount();
       } catch (e) {}
     }
 
@@ -3050,44 +3899,51 @@
 
     function renderCalcRows() {
       const container = document.getElementById('calcRowsContainer');
-      const openKeys = new Set();
-      PORTFOLIO_ITEMS.forEach(({ key }) => {
-        const dr = document.getElementById(`slotDrawer_${key}`);
-        if (dr && dr.classList.contains('open')) openKeys.add(key);
-      });
+      if (!container) return;
 
       container.innerHTML = PORTFOLIO_ITEMS.map((item) => {
-        const slotsHtml = portfolioState[item.key].map((sl, idx) => {
+        const isOpen = openItemDrawers.has(item.key);
+        const countToShow = Math.min(SLOTS_COUNT, Math.max(1, visibleSlotsCount[item.key] || 1));
+        const slots = portfolioState[item.key].slice(0, countToShow);
+
+        const slotsHtml = slots.map((sl, idx) => {
           const dis = sl.locked ? 'disabled' : '';
+          const inputOpacity = sl.locked ? 'opacity-60 cursor-not-allowed' : '';
           const lockCls = sl.locked
-            ? 'bg-amber-400/20 border-amber-400/50 text-amber-300'
-            : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white';
-          const inputOpacity = sl.locked ? 'opacity-65 cursor-not-allowed' : '';
+            ? 'text-amber-300 border-amber-300/85 bg-amber-400/15'
+            : 'text-slate-300 border-slate-700 bg-slate-900 hover:text-white';
+          const legacyUsdOpt = sl.cur === 'USD' ? '<option value="USD" selected>USD</option>' : '';
 
           return `
-            <div class="bg-slate-950/65 border ${sl.locked ? 'border-amber-400/40' : 'border-blue-900/50'} rounded-xl p-2 space-y-1.5 mt-1.5">
+            <div class="rounded-xl bg-slate-900/70 border ${sl.locked ? 'border-amber-300/80' : 'border-blue-900/50'} p-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[12px] font-bold text-amber-300/90">Kupovina #${idx + 1}</span>
-                <button type="button" data-lock-key="${item.key}" data-lock-slot="${idx}" title="${sl.locked ? 'Otključaj unos' : 'Zaključaj unos'}"
-                  class="slot-lock px-2 py-0.5 rounded-lg border text-[13px] font-semibold transition ${lockCls}">
-                  ${sl.locked ? '🔒' : '🔓'}
-                </button>
+                <span class="text-[11px] font-bold text-slate-300">Kupovina #${idx + 1}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-lock-key="${item.key}" data-lock-slot="${idx}" title="${sl.locked ? 'Otključaj unos' : 'Zaključaj unos'}"
+                    class="slot-lock px-2 py-0.5 rounded-lg border text-[11px] font-semibold transition ${lockCls}">
+                    ${sl.locked ? '🔒' : '🔓'}
+                  </button>
+                  ${idx > 0 && !sl.locked ? `<button type="button" data-clear-key="${item.key}" data-clear-slot="${idx}" title="Ukloni kupovinu" class="slot-clear px-2 py-0.5 rounded-lg border border-slate-700 bg-slate-900 text-[11px] font-semibold text-slate-400 hover:text-rose-300 transition">✕</button>` : ''}
+                </div>
               </div>
-              <div class="grid grid-cols-12 gap-1.5 items-center">
+              <div class="grid grid-cols-12 gap-2 items-center text-xs">
                 <div class="col-span-3">
-                  <input type="number" min="0" step="1" value="${sl.qty}" data-key="${item.key}" data-slot="${idx}" data-field="qty" placeholder="Kom" ${dis}
-                    class="w-full bg-slate-950 border border-blue-800/70 rounded-lg px-2 py-1 text-xs text-white font-semibold focus:outline-none focus:border-amber-400 ${inputOpacity}" />
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Komada</label>
+                  <input type="number" min="0" step="1" value="${sl.qty || ''}" placeholder="0" data-key="${item.key}" data-slot="${idx}" data-field="qty" ${dis}
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2 py-1.5 text-white font-bold text-center tabular-nums focus:outline-none focus:border-amber-400 ${inputOpacity}" />
                 </div>
                 <div class="col-span-5">
-                  <input id="slotPaid_${item.key}_${idx}" type="number" min="0" step="any" value="${sl.paid}" data-key="${item.key}" data-slot="${idx}" data-field="paid" placeholder="Kupljeno za" ${dis}
-                    class="w-full bg-slate-950 border border-blue-800/70 rounded-lg px-2 py-1 text-xs text-white font-semibold focus:outline-none focus:border-amber-400 ${inputOpacity}" />
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Plaćeno ukupno</label>
+                  <input id="slotPaid_${item.key}_${idx}" type="number" min="0" step="any" value="${sl.paid || ''}" placeholder="0" data-key="${item.key}" data-slot="${idx}" data-field="paid" ${dis}
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-white font-bold tabular-nums focus:outline-none focus:border-amber-400 ${inputOpacity}" />
                 </div>
                 <div class="col-span-4">
+                  <label class="block text-[10px] text-slate-400 mb-0.5">Valuta</label>
                   <select id="slotCur_${item.key}_${idx}" data-key="${item.key}" data-slot="${idx}" data-field="cur" ${dis}
-                    class="w-full bg-slate-950 border border-blue-800/70 rounded-lg px-1.5 py-1 text-[13px] text-slate-200 font-semibold focus:outline-none focus:border-amber-400 ${inputOpacity}">
+                    class="w-full rounded-lg bg-slate-950 border border-slate-700 px-1 py-1.5 text-white font-bold text-[11px] text-center focus:outline-none focus:border-amber-400 ${inputOpacity}">
                     <option value="RSD" ${sl.cur === 'RSD' ? 'selected' : ''}>RSD</option>
                     <option value="EUR" ${sl.cur === 'EUR' ? 'selected' : ''}>EUR</option>
-                    <option value="USD" ${sl.cur === 'USD' ? 'selected' : ''}>USD</option>
+                    ${legacyUsdOpt}
                   </select>
                 </div>
               </div>
@@ -3095,37 +3951,48 @@
           `;
         }).join('');
 
-        const isOpen = openKeys.has(item.key);
-        return `
-          <div class="bg-slate-900/75 border border-blue-700/45 rounded-2xl p-3.5 shadow-md space-y-2.5">
-            <div class="flex items-center gap-2 whitespace-nowrap">
-              <span class="w-2.5 h-2.5 rounded-full ${item.dot} shrink-0"></span>
-              <span class="text-sm font-bold text-white">${item.label}</span>
-            </div>
-            <div class="pt-1.5 border-t border-blue-900/40 flex items-center justify-between gap-2">
-              <div id="rowQty_${item.key}" class="text-[13px] text-slate-300/85">Količina: 0 kom</div>
-              <button type="button" data-toggle-item="${item.key}"
-                class="slot-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-semibold bg-blue-900/55 border border-blue-600/50 text-blue-100 hover:border-amber-400/60 transition shrink-0">
-                <span>Kupovine (5)</span>
-                <svg id="slotChev_${item.key}" class="w-3.5 h-3.5 transition-transform duration-300" style="transform: ${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
-                </svg>
-              </button>
-            </div>
+        const addBtnHtml = countToShow < SLOTS_COUNT
+          ? `<button type="button" data-add-slot="${item.key}" class="slot-add px-2.5 py-1 rounded-lg border border-amber-300/85 bg-amber-400/10 text-[11px] font-semibold text-amber-300 hover:border-amber-300/80 transition">+ Dodaj još jednu kupovinu</button>`
+          : '';
 
-            <div id="slotDrawer_${item.key}" class="slide-panel ${isOpen ? 'open' : ''}">
-              <div class="pt-2 mt-1 border-t border-blue-900/50">
-                <div class="grid grid-cols-12 gap-1.5 text-[12px] text-slate-400 px-2">
-                  <div class="col-span-3">Komada</div>
-                  <div class="col-span-5">Kupljeno za</div>
-                  <div class="col-span-4">Valuta</div>
+        const isFilteredIn = selectedFilterKeys.has(item.key);
+        const dimCls = isFilteredIn ? '' : 'opacity-50';
+
+        return `
+          <div id="itemCard_${item.key}" class="rounded-2xl bg-[#0c2145]/90 ${item.metal === 'xau' ? 'border border-amber-300/80 hover:border-amber-200' : 'border border-slate-200/80 hover:border-slate-100'} overflow-hidden transition ${dimCls}">
+            <button type="button" data-toggle-item="${item.key}" class="slot-toggle w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-900/40 transition">
+              <div class="min-w-0">
+                <div class="text-[13px] sm:text-sm font-bold text-white flex items-center gap-1.5 whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full ${item.dot} shrink-0"></span>
+                  <span>${item.label}</span>
                 </div>
-                ${slotsHtml}
+                <div id="rowMeta_${item.key}" class="text-[11px] text-slate-400 mt-0.5 tabular-nums">0 kom · 0,0 g · tapni za unos</div>
               </div>
+              <div class="text-right tabular-nums shrink-0">
+                <div id="rowVal_${item.key}" class="text-sm font-extrabold text-white">0 RSD</div>
+                <div id="rowPnl_${item.key}" class="text-[11px] font-bold text-slate-400">0 RSD (0,0%)</div>
+              </div>
+            </button>
+            <div id="slotDrawer_${item.key}" class="${isOpen ? '' : 'hidden'} border-t border-blue-900/50 bg-slate-950/60 p-3 space-y-2">
+              ${slotsHtml}
+              ${addBtnHtml}
             </div>
           </div>
         `;
       }).join('');
+    }
+
+    function isDealerStaleForActive(dealerId) {
+      if (dealerId === 'spot') return false;
+      const activeItems = PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key));
+      const hasAnyQty = activeItems.some((it) => portfolioState[it.key].some((sl) => sl.qty > 0));
+      return activeItems.some((item) => {
+        const qty = portfolioState[item.key].reduce((s, sl) => s + (sl.qty || 0), 0);
+        if (hasAnyQty && qty <= 0) return false;
+        const list = DEALER_DATA[item.dealerKey] || [];
+        const found = list.find((x) => x.id === dealerId);
+        return !!(found && found.stale);
+      });
     }
 
     function updatePortfolioCalc() {
@@ -3134,12 +4001,13 @@
       const eurUsd = parseFloat(document.getElementById('eurUsd').value) || 1.084;
       const usdRsd = parseFloat(document.getElementById('usdRsd').value) || 107.95;
       const eurRsd = parseFloat(document.getElementById('eurRsd').value) || 117.02;
-
       const compareSrc = selectedCompareSource;
 
       let totalUsd = 0;
       let totalCostRsd = 0;
       const itemQtyMap = {};
+      let specAuGrams = 0;
+      let specAgGrams = 0;
 
       PORTFOLIO_ITEMS.forEach((item) => {
         const slots = portfolioState[item.key];
@@ -3155,99 +4023,64 @@
         });
 
         itemQtyMap[item.key] = itemQty;
+        const grams = itemQty * item.ozFactor * TROY_OZ_TO_GRAMS;
         const valUsd = itemQty * item.ozFactor * ozPrice;
-        const valRsd = valUsd * usdRsd;
 
-        if (selectedFilterKeys.has(item.key)) {
-          totalUsd += valUsd;
-          totalCostRsd += itemCostRsd;
-        }
-
-        const rowQtyEl = document.getElementById(`rowQty_${item.key}`);
-        if (rowQtyEl) rowQtyEl.textContent = `Količina: ${itemQty} kom`;
-      });
-
-      const activeItems = PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key));
-
-      let specAuGrams = 0;
-      let specAgGrams = 0;
-      const specRowsHtml = activeItems.map((item) => {
-        const qty = itemQtyMap[item.key] || 0;
-        const grams = qty * item.ozFactor * TROY_OZ_TO_GRAMS;
-        if (item.metal === 'xau') specAuGrams += grams;
-        else specAgGrams += grams;
-
-        const ozPrice = item.metal === 'xau' ? xauOz : xagOz;
-        let itemValRsd = qty * item.ozFactor * ozPrice * usdRsd;
+        let itemValRsd = valUsd * usdRsd;
+        let itemStale = false;
         if (compareSrc !== 'spot') {
           const list = DEALER_DATA[item.dealerKey] || [];
           const found = list.find((x) => x.id === compareSrc);
           const buyPrice = found ? Number(found.buy) || 0 : 0;
-          itemValRsd = qty * buyPrice;
+          itemValRsd = itemQty * buyPrice;
+          itemStale = !!(found && found.stale && itemQty > 0);
         }
-        let itemPaidRsd = 0;
-        portfolioState[item.key].forEach((sl) => {
-          if (sl.cur === 'RSD') itemPaidRsd += sl.paid;
-          else if (sl.cur === 'EUR') itemPaidRsd += sl.paid * eurRsd;
-          else if (sl.cur === 'USD') itemPaidRsd += sl.paid * usdRsd;
-        });
 
-        return `
-          <div class="flex items-center justify-between gap-2 bg-slate-900/60 border border-blue-900/40 rounded-xl px-3 py-2">
-            <div>
-              <div class="text-white font-bold">${item.label}</div>
-              <div class="text-[13px] text-slate-400">${qty} kom · ${fmtNum(grams, 1)} g</div>
-            </div>
-            <div class="text-right">
-              <div class="text-white font-bold">${fmtNum(itemValRsd, 0)} RSD</div>
-              <div class="text-[13px] text-slate-400">Plaćeno: ${fmtNum(itemPaidRsd, 0)} RSD</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const pnlMiniHtml = activeItems.map((item) => {
-        const qty = itemQtyMap[item.key] || 0;
-        const ozPrice = item.metal === 'xau' ? xauOz : xagOz;
-        let itemValRsd = qty * item.ozFactor * ozPrice * usdRsd;
-        if (compareSrc !== 'spot') {
-          const list = DEALER_DATA[item.dealerKey] || [];
-          const found = list.find((x) => x.id === compareSrc);
-          itemValRsd = qty * (found ? Number(found.buy) || 0 : 0);
+        if (selectedFilterKeys.has(item.key)) {
+          totalUsd += valUsd;
+          totalCostRsd += itemCostRsd;
+          if (item.metal === 'xau') specAuGrams += grams;
+          else specAgGrams += grams;
         }
-        let itemPaidRsd = 0;
-        portfolioState[item.key].forEach((sl) => {
-          if (sl.cur === 'RSD') itemPaidRsd += sl.paid;
-          else if (sl.cur === 'EUR') itemPaidRsd += sl.paid * eurRsd;
-          else if (sl.cur === 'USD') itemPaidRsd += sl.paid * usdRsd;
-        });
-        const diff = itemValRsd - itemPaidRsd;
-        const sign = diff > 0 ? '+' : '';
-        const cls = diff > 0.01 ? 'text-emerald-400' : diff < -0.01 ? 'text-rose-400' : 'text-slate-300';
-        return `
-          <div class="flex items-center justify-between bg-slate-950/60 rounded-lg px-2.5 py-1">
-            <span class="text-slate-200 font-medium">${item.label} (${qty} kom)</span>
-            <span class="font-bold ${cls}">${sign}${fmtNum(diff, 0)} RSD</span>
-          </div>
-        `;
-      }).join('');
 
-      const specListEl = document.getElementById('calcSpecList');
+        const cardEl = document.getElementById(`itemCard_${item.key}`);
+        if (cardEl) cardEl.classList.toggle('opacity-50', !selectedFilterKeys.has(item.key));
+
+        const metaEl = document.getElementById(`rowMeta_${item.key}`);
+        if (metaEl) metaEl.textContent = `${itemQty} kom · ${fmtNum(grams, 1)} g · tapni za unos`;
+
+        const valEl = document.getElementById(`rowVal_${item.key}`);
+        if (valEl) {
+          valEl.textContent = `${fmtNum(itemValRsd, 0)}${itemStale ? '*' : ''} RSD`;
+          valEl.className = `text-sm font-extrabold ${itemStale ? 'text-amber-300' : 'text-white'}`;
+        }
+
+        const pnlEl = document.getElementById(`rowPnl_${item.key}`);
+        if (pnlEl) {
+          const diff = itemValRsd - itemCostRsd;
+          const pct = itemCostRsd > 0 ? (diff / itemCostRsd) * 100 : 0;
+          const sign = diff > 0 ? '+' : '';
+          const cls = itemStale
+            ? 'text-amber-300'
+            : (diff > 0.01 ? 'text-emerald-400' : diff < -0.01 ? 'text-rose-400' : 'text-slate-400');
+          pnlEl.textContent = `${sign}${fmtNum(diff, 0)}${itemStale ? '*' : ''} RSD (${fmtPct(pct)})`;
+          pnlEl.className = `text-[11px] font-bold ${cls}`;
+        }
+      });
+
+      const activeItems = PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key));
       const specWeightsEl = document.getElementById('calcSpecWeights');
-      const pnlListEl = document.getElementById('pnlSpecList');
-      const pnlCountEl = document.getElementById('pnlSpecCount');
-      if (specListEl) specListEl.innerHTML = specRowsHtml;
       if (specWeightsEl) specWeightsEl.textContent = `Au: ${fmtNum(specAuGrams, 1)} g · Ag: ${fmtNum(specAgGrams, 1)} g`;
-      if (pnlListEl) pnlListEl.innerHTML = pnlMiniHtml;
-      if (pnlCountEl) pnlCountEl.textContent = String(activeItems.length);
 
       let totalRsd = totalUsd * usdRsd;
+      let compareAnyStale = false;
       if (compareSrc !== 'spot') {
         let dealerTotalRsd = 0;
         activeItems.forEach((item) => {
           const list = DEALER_DATA[item.dealerKey] || [];
           const found = list.find((x) => x.id === compareSrc);
           const buyPrice = found ? Number(found.buy) || 0 : 0;
+          if (found && found.stale && (itemQtyMap[item.key] || 0) > 0) compareAnyStale = true;
           dealerTotalRsd += (itemQtyMap[item.key] || 0) * buyPrice;
         });
         totalRsd = dealerTotalRsd;
@@ -3256,95 +4089,174 @@
 
       const totalEur = eurRsd > 0 ? totalRsd / eurRsd : (eurUsd > 0 ? totalUsd / eurUsd : 0);
       const costEur = eurRsd > 0 ? totalCostRsd / eurRsd : 0;
-      const costUsd = usdRsd > 0 ? totalCostRsd / usdRsd : 0;
 
-      document.getElementById('calcValRsd').textContent = `${fmtNum(totalRsd, 0)} RSD`;
-      document.getElementById('calcValEur').textContent = `${fmtNum(totalEur, 2)} €`;
-      document.getElementById('calcValUsd').textContent = `${fmtNum(totalUsd, 2)} $`;
-      document.getElementById('calcCostRsd').textContent = `${fmtNum(totalCostRsd, 0)} RSD`;
-      document.getElementById('calcCostEur').textContent = `${fmtNum(costEur, 2)} €`;
-      document.getElementById('calcCostUsd').textContent = `${fmtNum(costUsd, 2)} $`;
+      const valRsdEl = document.getElementById('calcValRsd');
+      if (valRsdEl) {
+        valRsdEl.innerHTML = `${fmtNum(totalRsd, 0)}${compareAnyStale ? '*' : ''} <span class="text-xs font-bold text-slate-400">RSD</span>`;
+        valRsdEl.classList.toggle('text-amber-300', compareAnyStale);
+        valRsdEl.classList.toggle('text-white', !compareAnyStale);
+      }
+      const valEurEl = document.getElementById('calcValEur');
+      if (valEurEl) valEurEl.textContent = `≈ ${fmtNum(totalEur, 2)}${compareAnyStale ? '*' : ''} €`;
+
+      const costRsdEl = document.getElementById('calcCostRsd');
+      if (costRsdEl) costRsdEl.innerHTML = `${fmtNum(totalCostRsd, 0)} <span class="text-xs font-bold text-slate-400">RSD</span>`;
+      const costEurEl = document.getElementById('calcCostEur');
+      if (costEurEl) costEurEl.textContent = `≈ ${fmtNum(costEur, 2)} €`;
 
       const pnlRsd = totalRsd - totalCostRsd;
       const pnlEur = totalEur - costEur;
-      const pnlUsd = totalUsd - costUsd;
       const pnlPct = totalCostRsd > 0 ? (pnlRsd / totalCostRsd) * 100 : 0;
 
       const isPos = pnlRsd > 0.01;
       const isNeg = pnlRsd < -0.01;
-      const colorClass = isPos ? 'text-emerald-400' : isNeg ? 'text-rose-400' : 'text-slate-200';
       const signRsd = pnlRsd > 0 ? '+' : '';
       const signEur = pnlEur > 0 ? '+' : '';
-      const signUsd = pnlUsd > 0 ? '+' : '';
 
       const rsdEl = document.getElementById('calcPnlRsd');
       const eurEl = document.getElementById('calcPnlEur');
-      const usdEl = document.getElementById('calcPnlUsd');
       const pctEl = document.getElementById('calcPnlPct');
+      const lblEl = document.getElementById('calcPnlLabel');
       const boxEl = document.getElementById('calcPnLBox');
 
-      rsdEl.textContent = `${signRsd}${fmtNum(pnlRsd, 0)} RSD`;
-      eurEl.textContent = `${signEur}${fmtNum(pnlEur, 2)} €`;
-      usdEl.textContent = `${signUsd}${fmtNum(pnlUsd, 2)} $`;
-      rsdEl.className = `text-xs sm:text-sm font-bold ${colorClass}`;
-      eurEl.className = `text-xs sm:text-sm font-bold ${colorClass}`;
-      usdEl.className = `text-xs sm:text-sm font-bold ${colorClass}`;
+      if (rsdEl) {
+        rsdEl.textContent = `${signRsd}${fmtNum(pnlRsd, 0)} RSD`;
+        rsdEl.className = `text-base sm:text-lg font-extrabold ${isPos ? 'text-emerald-300' : isNeg ? 'text-rose-300' : 'text-slate-200'}`;
+      }
+      if (eurEl) {
+        eurEl.textContent = `${signEur}${fmtNum(pnlEur, 2)} €`;
+        eurEl.className = `text-[11px] font-semibold mt-0.5 ${isPos ? 'text-emerald-200/80' : isNeg ? 'text-rose-200/80' : 'text-slate-400'}`;
+      }
+      if (pctEl) {
+        pctEl.textContent = fmtPct(pnlPct);
+        pctEl.className = `text-2xl font-black leading-none mt-1 ${isPos ? 'text-emerald-400' : isNeg ? 'text-rose-400' : 'text-slate-200'}`;
+      }
+      if (lblEl) {
+        lblEl.className = `text-[10px] font-bold uppercase tracking-wider ${isPos ? 'text-emerald-300/90' : isNeg ? 'text-rose-300/90' : 'text-slate-300'}`;
+      }
+      if (boxEl) {
+        boxEl.className = isPos
+          ? 'rounded-b-3xl bg-emerald-500/12 px-4 py-3 flex items-center justify-between gap-3'
+          : isNeg
+            ? 'rounded-b-3xl bg-rose-500/12 px-4 py-3 flex items-center justify-between gap-3'
+            : 'rounded-b-3xl bg-slate-900/40 px-4 py-3 flex items-center justify-between gap-3';
+      }
 
-      pctEl.textContent = fmtPct(pnlPct);
-      pctEl.className = isPos
-        ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300'
-        : isNeg
-          ? 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300'
-          : 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300';
-
-      boxEl.className = isPos
-        ? 'rounded-xl p-3 bg-emerald-950/25 border border-emerald-500/45 space-y-2'
-        : isNeg
-          ? 'rounded-xl p-3 bg-rose-950/25 border border-rose-500/45 space-y-2'
-          : 'rounded-xl p-3 bg-slate-900/60 border border-blue-800/50 space-y-2';
+      renderComparePills();
 
       // Otkupna vrednost kod srpskih trgovaca (za izabrani filter)
       const dealers = [
+        { id: 'tavex', name: 'Tavex' },
         { id: 'gaga', name: 'Gaga' },
         { id: 'zs', name: 'Zlatni Standard' },
-        { id: 'tavex', name: 'Tavex' },
         { id: 'as', name: 'Zlatara AS' }
       ];
       const buybackRows = dealers.map((d) => {
         let sumBuyRsd = 0;
-        activeItems.forEach((item) => {
+        let hasStale = false;
+        const itemSpecs = activeItems.map((item) => {
           const list = DEALER_DATA[item.dealerKey] || [];
           const found = list.find((x) => x.id === d.id);
           const buyPrice = found ? Number(found.buy) || 0 : 0;
-          sumBuyRsd += (itemQtyMap[item.key] || 0) * buyPrice;
+          const qty = itemQtyMap[item.key] || 0;
+          const itemStale = !!(found && found.stale);
+          if (itemStale && (qty > 0 || !activeItems.some((it) => (itemQtyMap[it.key] || 0) > 0))) {
+            hasStale = true;
+          }
+          const itemBuyRsd = qty * buyPrice;
+          sumBuyRsd += itemBuyRsd;
+          let itemPaidRsd = 0;
+          portfolioState[item.key].forEach((sl) => {
+            if (sl.cur === 'RSD') itemPaidRsd += sl.paid;
+            else if (sl.cur === 'EUR') itemPaidRsd += sl.paid * eurRsd;
+            else if (sl.cur === 'USD') itemPaidRsd += sl.paid * usdRsd;
+          });
+          return {
+            label: item.label,
+            dot: item.dot,
+            qty,
+            buyPrice,
+            itemBuyRsd,
+            itemPaidRsd,
+            itemDiff: itemBuyRsd - itemPaidRsd,
+            itemStale
+          };
         });
         const diff = sumBuyRsd - totalCostRsd;
         const pct = totalCostRsd > 0 ? (diff / totalCostRsd) * 100 : 0;
-        return { name: d.name, sumBuyRsd, diff, pct };
+        return { id: d.id, name: d.name, sumBuyRsd, diff, pct, hasStale, itemSpecs };
       });
-      const maxBuyback = Math.max(...buybackRows.map((r) => r.sumBuyRsd));
+      const freshBuybacks = buybackRows.filter((r) => !r.hasStale && r.sumBuyRsd > 0);
+      const maxBuyback = freshBuybacks.length > 0
+        ? Math.max(...freshBuybacks.map((r) => r.sumBuyRsd))
+        : Math.max(...buybackRows.map((r) => r.sumBuyRsd));
+
       const filterLabel = selectedFilterKeys.size === PORTFOLIO_ITEMS.length
-        ? 'Sve ukupno'
-        : activeItems.map((it) => it.label).join(', ');
-      const bbTitleEl = document.getElementById('calcBuybackTitle');
-      if (bbTitleEl) bbTitleEl.textContent = `Otkup danas — za: ${filterLabel}`;
+        ? 'Ukupno'
+        : activeItems.map((it) => it.shortLabel).join(', ');
+      const bbLabelEl = document.getElementById('calcBuybackFilterLabel');
+      if (bbLabelEl) bbLabelEl.textContent = filterLabel;
 
       const bbContainer = document.getElementById('calcDealerBuybackList');
       if (bbContainer) {
         bbContainer.innerHTML = buybackRows.map((r) => {
-          const isBest = maxBuyback > 0 && r.sumBuyRsd === maxBuyback;
+          const isBest = maxBuyback > 0 && r.sumBuyRsd === maxBuyback && (!r.hasStale || freshBuybacks.length === 0);
           const sign = r.diff > 0 ? '+' : '';
           const diffCls = r.diff > 0.01 ? 'text-emerald-400' : r.diff < -0.01 ? 'text-rose-400' : 'text-slate-400';
-          const statusWord = r.diff > 0.01 ? 'Plus' : r.diff < -0.01 ? 'Minus' : 'Nula';
-          return `
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/60 border ${isBest ? 'border-sky-400/45' : 'border-blue-900/40'} rounded-xl px-3 py-2.5">
-              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span class="font-semibold text-white">${r.name}</span>
-                ${isBest ? '<span class="text-[12px] px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 font-semibold whitespace-nowrap">Najviši otkup</span>' : ''}
+          const borderCls = r.hasStale
+            ? 'border-amber-400/45 bg-[#0c2145]/90'
+            : (isBest ? 'border-amber-300/85 bg-gradient-to-r from-amber-400/12 to-[#0d244a]' : 'border-blue-900/50 bg-[#041029]/90');
+          const isOpen = openDealerSpec.has(r.id);
+
+          const hasAnyEntered = r.itemSpecs.some((sp) => sp.qty > 0 || sp.itemPaidRsd > 0);
+          const visibleSpecs = hasAnyEntered
+            ? r.itemSpecs.filter((sp) => sp.qty > 0 || sp.itemPaidRsd > 0)
+            : r.itemSpecs;
+          const specHtml = visibleSpecs.map((sp) => {
+            const spSign = sp.itemDiff > 0 ? '+' : '';
+            const spDiffCls = sp.itemDiff > 0.01 ? 'text-emerald-400' : sp.itemDiff < -0.01 ? 'text-rose-400' : 'text-slate-400';
+            const unitTxt = sp.buyPrice > 0 ? `${fmtNum(sp.buyPrice, 0)}${sp.itemStale ? '*' : ''} RSD/kom` : '—';
+            return `
+              <div class="flex items-center justify-between gap-2 py-1.5 border-b border-blue-900/40 last:border-b-0">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full ${sp.dot} shrink-0"></span>
+                    <span>${sp.label}</span>
+                  </div>
+                  <div class="text-[10px] ${sp.itemStale ? 'text-amber-300/90' : 'text-slate-400'} mt-0.5">${sp.qty} kom × ${unitTxt}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-extrabold ${sp.itemStale ? 'text-amber-300' : 'text-white'}">${fmtNum(sp.itemBuyRsd, 0)}${sp.itemStale ? '*' : ''} RSD</div>
+                  <div class="text-[10px] font-bold ${spDiffCls}">${spSign}${fmtNum(sp.itemDiff, 0)} RSD</div>
+                </div>
               </div>
-              <div class="text-right leading-snug ml-auto">
-                <div class="font-bold text-slate-100">Otkup: ${fmtNum(r.sumBuyRsd, 0)} RSD</div>
-                <div class="text-[12px] font-semibold ${diffCls} mt-0.5">${statusWord}: ${sign}${fmtNum(r.diff, 0)} RSD (${fmtPct(r.pct)})</div>
+            `;
+          }).join('');
+
+          const sumEur = eurRsd > 0 ? r.sumBuyRsd / eurRsd : 0;
+
+          return `
+            <div class="rounded-xl border ${borderCls} overflow-hidden transition">
+              <button type="button" data-toggle-dealer="${r.id}" class="dealer-spec-toggle w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-slate-900/35 transition">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-sm font-bold truncate ${r.hasStale ? 'text-amber-300' : 'text-white'}">${r.name}${r.hasStale ? '*' : ''}</span>
+                  ${isBest ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-300/70 shrink-0">Najviši</span>' : ''}
+                  ${r.hasStale ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-300/80 shrink-0">* Prethodna</span>' : ''}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="text-right">
+                    <div class="text-sm font-extrabold ${r.hasStale ? 'text-amber-300' : 'text-white'}">${fmtNum(r.sumBuyRsd, 0)}${r.hasStale ? '*' : ''} RSD</div>
+                    <div class="text-[11px] font-bold ${diffCls}">${sign}${fmtNum(r.diff, 0)} RSD (${fmtPct(r.pct)})</div>
+                  </div>
+                  <span id="dealerSpecChev_${r.id}" class="text-[11px] text-amber-300 transition-transform duration-200" style="transform: ${isOpen ? 'rotate(180deg)' : 'rotate(0deg)'}">▾</span>
+                </div>
+              </button>
+              <div id="dealerSpecDrawer_${r.id}" class="${isOpen ? '' : 'hidden'} border-t border-blue-900/50 bg-slate-950/60 px-3 py-2">
+                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400 pb-1 mb-1 border-b border-blue-900/40">
+                  <span>Specifikacija (${filterLabel})</span>
+                  <span>≈ ${fmtNum(sumEur, 2)}${r.hasStale ? '*' : ''} €</span>
+                </div>
+                ${specHtml}
               </div>
             </div>
           `;
@@ -3487,6 +4399,19 @@
       if (e.key === 'Enter') tryUnlockCalc();
     });
 
+    document.getElementById('calcDealerBuybackList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.dealer-spec-toggle');
+      if (!btn) return;
+      const id = btn.dataset.toggleDealer;
+      const drawer = document.getElementById(`dealerSpecDrawer_${id}`);
+      const chev = document.getElementById(`dealerSpecChev_${id}`);
+      if (!drawer) return;
+      const nowHidden = drawer.classList.toggle('hidden');
+      if (nowHidden) openDealerSpec.delete(id);
+      else openDealerSpec.add(id);
+      if (chev) chev.style.transform = nowHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
     document.getElementById('calcRowsContainer').addEventListener('click', (e) => {
       const lockBtn = e.target.closest('.slot-lock');
       if (lockBtn) {
@@ -3500,14 +4425,39 @@
         }
         return;
       }
+      const clearBtn = e.target.closest('.slot-clear');
+      if (clearBtn) {
+        const key = clearBtn.dataset.clearKey;
+        const slot = parseInt(clearBtn.dataset.clearSlot, 10);
+        if (key && !Number.isNaN(slot) && slot > 0 && !portfolioState[key][slot].locked) {
+          portfolioState[key].splice(slot, 1);
+          portfolioState[key].push({ qty: 0, paid: 0, cur: 'RSD', locked: false });
+          visibleSlotsCount[key] = Math.max(1, (visibleSlotsCount[key] || 1) - 1);
+          saveCalcState();
+          renderCalcRows();
+          updatePortfolioCalc();
+        }
+        return;
+      }
+      const addBtn = e.target.closest('.slot-add');
+      if (addBtn) {
+        const key = addBtn.dataset.addSlot;
+        if (key) {
+          visibleSlotsCount[key] = Math.min(SLOTS_COUNT, (visibleSlotsCount[key] || 1) + 1);
+          openItemDrawers.add(key);
+          renderCalcRows();
+          updatePortfolioCalc();
+        }
+        return;
+      }
       const toggleBtn = e.target.closest('.slot-toggle');
       if (!toggleBtn) return;
       const key = toggleBtn.dataset.toggleItem;
       const drawer = document.getElementById(`slotDrawer_${key}`);
-      const chev = document.getElementById(`slotChev_${key}`);
       if (!drawer) return;
-      const isOpen = drawer.classList.toggle('open');
-      if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      const nowHidden = drawer.classList.toggle('hidden');
+      if (nowHidden) openItemDrawers.delete(key);
+      else openItemDrawers.add(key);
     });
 
     document.getElementById('calcRowsContainer').addEventListener('input', (e) => {
@@ -3535,10 +4485,10 @@
     const selectedFilterKeys = new Set(PORTFOLIO_ITEMS.map((it) => it.key));
     let selectedCompareSource = 'spot';
     const COMPARE_LABELS = {
-      spot: 'Berza (spot)',
-      gaga: 'Gaga',
+      spot: 'Berza (Spot)',
+      gaga: 'Gaga (otkup)',
       zs: 'Zlatni Standard',
-      tavex: 'Tavex',
+      tavex: 'Tavex (otkup)',
       as: 'Zlatara AS'
     };
 
@@ -3547,44 +4497,29 @@
       const summaryEl = document.getElementById('calcFilterSummaryText');
       if (summaryEl) {
         summaryEl.textContent = allSelected
-          ? 'Sve (4)'
-          : PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key)).map((it) => it.label).join(', ');
+          ? `Ukupno (${PORTFOLIO_ITEMS.length})`
+          : PORTFOLIO_ITEMS.filter((it) => selectedFilterKeys.has(it.key)).map((it) => it.shortLabel).join(', ');
       }
       document.querySelectorAll('.calc-pill').forEach((btn) => {
         const key = btn.dataset.filter;
-        if (key === 'all') {
-          btn.innerHTML = `<span class="flex items-center gap-2"><span>${allSelected ? '☑' : '☐'}</span><span>Sve</span></span><span class="text-[12px] uppercase tracking-wider opacity-80">${allSelected ? 'Aktivno' : 'Obeleži sve'}</span>`;
-          btn.className = allSelected
-            ? 'calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400/25 to-amber-300/15 border border-amber-400/60 text-amber-200 transition'
-            : 'calc-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-slate-900/70 border border-slate-700/70 text-slate-300 hover:border-amber-400/40 transition';
-        } else {
-          const active = selectedFilterKeys.has(key);
-          const item = PORTFOLIO_ITEMS.find((it) => it.key === key);
-          const label = item ? item.label : key;
-          btn.innerHTML = `<span class="flex items-center gap-2"><span>${active ? '☑' : '☐'}</span><span>${label}</span></span>`;
-          if (key === 'ag1oz') {
-            btn.className = active
-              ? 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-300/25 border border-sky-300 text-white transition'
-              : 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900/60 border border-transparent text-slate-400 hover:text-slate-200 transition';
-          } else {
-            btn.className = active
-              ? 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400/25 border border-amber-400 text-amber-100 transition'
-              : 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900/60 border border-transparent text-slate-400 hover:text-slate-200 transition';
-          }
-        }
+        const active = key === 'all' ? allSelected : (!allSelected && selectedFilterKeys.has(key));
+        const item = PORTFOLIO_ITEMS.find((it) => it.key === key);
+        const label = key === 'all' ? `Ukupno (${PORTFOLIO_ITEMS.length})` : (item ? item.shortLabel : key);
+        btn.innerHTML = `<span>${label}</span><span class="${active ? '' : 'opacity-0'}">✓</span>`;
+        btn.className = active
+          ? 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide whitespace-nowrap gap-2 border border-amber-300/85 bg-amber-400/15 text-amber-300 text-left'
+          : 'calc-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-medium uppercase tracking-wide whitespace-nowrap gap-2 border border-transparent text-slate-200 hover:border-amber-300/80 hover:bg-slate-800/80 text-left';
       });
     }
 
-    document.getElementById('pnlSpecToggleBtn').addEventListener('click', () => {
-      const drawer = document.getElementById('pnlSpecDrawer');
-      const chev = document.getElementById('pnlSpecChev');
-      const btn = document.getElementById('pnlSpecToggleBtn');
-      const isOpen = drawer.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-      chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-    });
-
-
+    function closeDropdown(drawerId, btnId, chevId) {
+      const dr = document.getElementById(drawerId);
+      const b = document.getElementById(btnId);
+      const ch = document.getElementById(chevId);
+      if (dr) dr.classList.add('hidden');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      if (ch) ch.style.transform = 'rotate(0deg)';
+    }
 
     document.getElementById('calcFilterPills').addEventListener('click', (e) => {
       const btn = e.target.closest('.calc-pill');
@@ -3593,36 +4528,41 @@
       if (key === 'all') {
         PORTFOLIO_ITEMS.forEach((it) => selectedFilterKeys.add(it.key));
       } else {
-        if (selectedFilterKeys.has(key)) {
-          if (selectedFilterKeys.size > 1) selectedFilterKeys.delete(key);
-        } else {
-          selectedFilterKeys.add(key);
-        }
+        selectedFilterKeys.clear();
+        selectedFilterKeys.add(key);
       }
       renderFilterPills();
       updatePortfolioCalc();
+      closeDropdown('calcFilterDrawer', 'calcFilterToggleBtn', 'calcFilterChev');
     });
-
-    function closeDropdown(drawerId, btnId, chevId) {
-      const dr = document.getElementById(drawerId);
-      const b = document.getElementById(btnId);
-      const ch = document.getElementById(chevId);
-      if (dr) dr.classList.remove('open');
-      if (b) b.setAttribute('aria-expanded', 'false');
-      if (ch) ch.style.transform = 'rotate(0deg)';
-    }
 
     function renderComparePills() {
       const sumEl = document.getElementById('calcCompareSummaryText');
-      if (sumEl) sumEl.textContent = COMPARE_LABELS[selectedCompareSource] || 'Berza (spot)';
+      const selStale = isDealerStaleForActive(selectedCompareSource);
+      const selBase = COMPARE_LABELS[selectedCompareSource] || 'Berza (Spot)';
+      if (sumEl) {
+        sumEl.textContent = selBase + (selStale ? '*' : '');
+        sumEl.className = `text-[11px] font-bold uppercase tracking-wide truncate ${selStale ? 'text-amber-300' : 'text-emerald-300'}`;
+      }
+      const chevEl = document.getElementById('calcCompareChev');
+      if (chevEl) {
+        chevEl.className = `text-[11px] transition-transform duration-200 ${selStale ? 'text-amber-300' : 'text-emerald-300'}`;
+      }
       document.querySelectorAll('.compare-pill').forEach((btn) => {
         const src = btn.dataset.source;
         const active = src === selectedCompareSource;
-        const label = COMPARE_LABELS[src] || src;
-        btn.innerHTML = `<span class="flex items-center gap-2"><span>${active ? '●' : '○'}</span><span>${label}</span></span>`;
-        btn.className = active
-          ? 'compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold bg-amber-400/25 border border-amber-400 text-amber-100 transition'
-          : 'compare-pill w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900/60 border border-transparent text-slate-300 hover:text-white transition';
+        const staleItem = isDealerStaleForActive(src);
+        const label = (COMPARE_LABELS[src] || src) + (staleItem ? '*' : '');
+        btn.innerHTML = `<span>${label}</span><span class="${active ? '' : 'opacity-0'}">✓</span>`;
+        if (active) {
+          btn.className = staleItem
+            ? 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide whitespace-nowrap gap-2 border border-amber-300/85 bg-amber-500/15 text-amber-300 text-left'
+            : 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide whitespace-nowrap gap-2 border border-amber-300/85 bg-emerald-500/15 text-emerald-300 text-left';
+        } else {
+          btn.className = staleItem
+            ? 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-medium uppercase tracking-wide whitespace-nowrap gap-2 border border-transparent text-amber-300 hover:border-amber-300/80 hover:bg-slate-800/80 text-left'
+            : 'compare-pill w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-[11px] font-medium uppercase tracking-wide whitespace-nowrap gap-2 border border-transparent text-slate-200 hover:border-amber-300/80 hover:bg-slate-800/80 text-left';
+        }
       });
     }
 
@@ -3632,9 +4572,9 @@
       const drawer = document.getElementById('calcFilterDrawer');
       const chev = document.getElementById('calcFilterChev');
       const btn = document.getElementById('calcFilterToggleBtn');
-      const isOpen = drawer.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-      chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      const nowHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!nowHidden));
+      if (chev) chev.style.transform = nowHidden ? 'rotate(0deg)' : 'rotate(180deg)';
     });
 
     document.getElementById('calcCompareToggleBtn').addEventListener('click', (e) => {
@@ -3643,9 +4583,9 @@
       const drawer = document.getElementById('calcCompareDrawer');
       const chev = document.getElementById('calcCompareChev');
       const btn = document.getElementById('calcCompareToggleBtn');
-      const isOpen = drawer.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-      chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      const nowHidden = drawer.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!nowHidden));
+      if (chev) chev.style.transform = nowHidden ? 'rotate(0deg)' : 'rotate(180deg)';
     });
 
     document.getElementById('calcComparePills').addEventListener('click', (e) => {
@@ -3660,12 +4600,12 @@
     document.addEventListener('click', (e) => {
       const fDrawer = document.getElementById('calcFilterDrawer');
       const fBtn = document.getElementById('calcFilterToggleBtn');
-      if (fDrawer && fDrawer.classList.contains('open') && !fDrawer.contains(e.target) && !fBtn.contains(e.target)) {
+      if (fDrawer && !fDrawer.classList.contains('hidden') && !fDrawer.contains(e.target) && !fBtn.contains(e.target)) {
         closeDropdown('calcFilterDrawer', 'calcFilterToggleBtn', 'calcFilterChev');
       }
       const cDrawer = document.getElementById('calcCompareDrawer');
       const cBtn = document.getElementById('calcCompareToggleBtn');
-      if (cDrawer && cDrawer.classList.contains('open') && !cDrawer.contains(e.target) && !cBtn.contains(e.target)) {
+      if (cDrawer && !cDrawer.classList.contains('hidden') && !cDrawer.contains(e.target) && !cBtn.contains(e.target)) {
         closeDropdown('calcCompareDrawer', 'calcCompareToggleBtn', 'calcCompareChev');
       }
     });
@@ -3676,18 +4616,22 @@
       if (btn.dataset.armed !== '1') {
         btn.dataset.armed = '1';
         btn.textContent = 'Potvrdi reset?';
+        btn.classList.add('text-rose-300');
         clearTimeout(resetConfirmTimer);
         resetConfirmTimer = setTimeout(() => {
           btn.dataset.armed = '0';
-          btn.textContent = 'Resetuj vrednosti';
+          btn.textContent = 'Resetuj unose u kalkulatoru';
+          btn.classList.remove('text-rose-300');
         }, 3000);
         return;
       }
       clearTimeout(resetConfirmTimer);
       btn.dataset.armed = '0';
-      btn.textContent = 'Resetuj vrednosti';
+      btn.textContent = 'Resetuj unose u kalkulatoru';
+      btn.classList.remove('text-rose-300');
       PORTFOLIO_ITEMS.forEach(({ key }) => {
         portfolioState[key] = emptySlots();
+        visibleSlotsCount[key] = 1;
       });
       try { localStorage.removeItem(CALC_STORAGE_KEY); } catch (err) {}
       renderCalcRows();
@@ -3700,7 +4644,9 @@
     loadCalcState();
     renderCalcRows();
 
-        const MACRO_STORAGE_KEY = 'zsi_macro_data_v1';
+    
+
+    const MACRO_STORAGE_KEY = 'zsi_macro_data_v1';
     let forecastTargets = { ubs: 5000, gs: 4650, jpm: 4500 };
 
     function applyMacroData(data) {
@@ -3845,16 +4791,46 @@
       }
     }
 
+    let consoleHintTimer = null;
+    function showConsoleActionHint(text, tone = 'amber', durationMs = 4500) {
+      const box = document.getElementById('consoleActionHint');
+      const txt = document.getElementById('consoleActionHintText');
+      if (!box || !txt) return;
+      txt.textContent = text;
+      const toneCls = tone === 'emerald'
+        ? 'text-emerald-200'
+        : tone === 'slate'
+          ? 'text-slate-300'
+          : 'text-amber-200';
+      box.className = `px-3 py-2 bg-slate-950/75 text-[11px] flex items-center justify-between gap-2 ${toneCls}`;
+      clearTimeout(consoleHintTimer);
+      if (durationMs > 0) {
+        consoleHintTimer = setTimeout(() => box.classList.add('hidden'), durationMs);
+      }
+    }
+    const consoleActionHintClose = document.getElementById('consoleActionHintClose');
+    if (consoleActionHintClose) {
+      consoleActionHintClose.addEventListener('click', () => {
+        const box = document.getElementById('consoleActionHint');
+        if (box) box.classList.add('hidden');
+      });
+    }
+
     function updateAlarmButtonUI() {
       const btn = document.getElementById('btnNotify');
-      const label = document.getElementById('btnNotifyLabel');
-      if (!btn || !label) return;
+      if (!btn) return;
+      const dot = document.getElementById('btnNotifyDot');
+      if (dot) {
+        dot.className = inAppAlarmEnabled
+          ? 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#071630] animate-pulse'
+          : 'absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500/85 ring-2 ring-[#071630]';
+      }
+      btn.title = inAppAlarmEnabled ? 'Alarmi: ON' : 'Alarmi: OFF';
+      btn.setAttribute('aria-label', btn.title);
       if (inAppAlarmEnabled) {
-        label.textContent = 'Alarmi: ON';
-        btn.className = 'w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/45 hover:bg-amber-400/25 transition';
+        btn.className = 'w-full inline-flex items-center justify-center py-2.5 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25 transition';
       } else {
-        label.textContent = 'Alarmi';
-        btn.className = 'w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900/85 text-slate-200 border border-slate-700/75 hover:border-amber-400/50 transition';
+        btn.className = 'w-full inline-flex items-center justify-center py-2.5 bg-transparent text-slate-200 hover:bg-white/[0.04] transition';
       }
     }
 
@@ -3886,17 +4862,15 @@
       updateAlarmButtonUI();
 
       if (inAppAlarmEnabled) {
-        sendAlarmNotification(
-          'ZSB alarmi uključeni',
-          'Pratićemo dnevni (±3%) i nedeljni (±5%) prag za zlato i srebro sa zvučnim i vizuelnim upozorenjem.',
-          4500
-        );
+        playAlarmBeep();
+        showConsoleActionHint('Alarmi uključeni — prati dnevni (±3%) i nedeljni (±5%) prag za zlato i srebro.', 'amber', 4500);
         try {
           if ('Notification' in window && Notification.permission === 'default') {
             await Notification.requestPermission();
           }
         } catch (e) {}
       } else {
+        showConsoleActionHint('Alarmi isključeni — dodirni zvonce ponovo za upozorenja.', 'slate', 3500);
         const banner = document.getElementById('inAppAlarmBanner');
         if (banner) banner.classList.add('hidden');
       }
@@ -4175,7 +5149,11 @@
         const isOpen = xauMiniChartDrawer.classList.toggle('open');
         xauMiniChartToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         if (xauMiniChartChev) xauMiniChartChev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-        if (isOpen) renderXauRangeChart();
+        if (isOpen) {
+          renderXauRangeChart();
+          setTimeout(() => { try { if (xauRangeChartInstance) xauRangeChartInstance.resize(); } catch (err) {} }, 120);
+          setTimeout(() => { try { if (xauRangeChartInstance) xauRangeChartInstance.resize(); } catch (err) {} }, 380);
+        }
       });
     }
 
@@ -4223,7 +5201,11 @@
         const isOpen = xagMiniChartDrawer.classList.toggle('open');
         xagMiniChartToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         if (xagMiniChartChev) xagMiniChartChev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-        if (isOpen) renderXagRangeChart();
+        if (isOpen) {
+          renderXagRangeChart();
+          setTimeout(() => { try { if (xagRangeChartInstance) xagRangeChartInstance.resize(); } catch (err) {} }, 120);
+          setTimeout(() => { try { if (xagRangeChartInstance) xagRangeChartInstance.resize(); } catch (err) {} }, 380);
+        }
       });
     }
 
@@ -4242,22 +5224,50 @@
     });
 
     const autoRefreshInfoBtn = document.getElementById('autoRefreshInfoBtn');
-    const autoRefreshToast = document.getElementById('autoRefreshToast');
-    let autoRefreshToastTimer = null;
-    if (autoRefreshInfoBtn && autoRefreshToast) {
-      autoRefreshInfoBtn.addEventListener('click', () => {
-        const isHidden = autoRefreshToast.classList.contains('hidden');
-        autoRefreshToast.classList.toggle('hidden', !isHidden);
-        autoRefreshInfoBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-        clearTimeout(autoRefreshToastTimer);
-        if (isHidden) {
-          autoRefreshToastTimer = setTimeout(() => {
-            autoRefreshToast.classList.add('hidden');
-            autoRefreshInfoBtn.setAttribute('aria-expanded', 'false');
-          }, 3500);
-        }
+    const exchangeTickerBar = document.getElementById('exchangeTickerBar');
+    const exchangeDetailsDrawer = document.getElementById('exchangeDetailsDrawer');
+    const exchangeChevron = document.getElementById('exchangeChevron');
+    function toggleExchangeDetailsDrawer() {
+      if (!exchangeDetailsDrawer) return;
+      const isOpen = exchangeDetailsDrawer.classList.toggle('open');
+      if (autoRefreshInfoBtn) autoRefreshInfoBtn.setAttribute('aria-expanded', String(isOpen));
+      if (exchangeChevron) exchangeChevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+    if (autoRefreshInfoBtn && exchangeDetailsDrawer) {
+      autoRefreshInfoBtn.addEventListener('click', toggleExchangeDetailsDrawer);
+    }
+    if (exchangeTickerBar && exchangeDetailsDrawer) {
+      exchangeTickerBar.addEventListener('click', toggleExchangeDetailsDrawer);
+      exchangeTickerBar.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExchangeDetailsDrawer(); }
       });
     }
+
+    renderRatioAlarmUI();
+    const ratioAlarmToggleBtn = document.getElementById('ratioAlarmToggleBtn');
+    const ratioMinInput = document.getElementById('ratioMinInput');
+    const ratioMaxInput = document.getElementById('ratioMaxInput');
+    if (ratioAlarmToggleBtn) {
+      ratioAlarmToggleBtn.addEventListener('click', () => {
+        ratioAlarmState.enabled = !ratioAlarmState.enabled;
+        ratioAlarmState.lastAlertType = '';
+        saveRatioAlarmState();
+        renderRatioAlarmUI();
+        updateExchangeConsole();
+      });
+    }
+    [ratioMinInput, ratioMaxInput].forEach((inp) => {
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        const minV = parseFloat(ratioMinInput?.value);
+        const maxV = parseFloat(ratioMaxInput?.value);
+        if (Number.isFinite(minV) && minV > 0) ratioAlarmState.min = minV;
+        if (Number.isFinite(maxV) && maxV > 0) ratioAlarmState.max = maxV;
+        ratioAlarmState.lastAlertType = '';
+        saveRatioAlarmState();
+        updateExchangeConsole();
+      });
+    });
 
     const dealerSyncInfoBtn = document.getElementById('dealerSyncInfoBtn');
     const dealerSyncInfoToast = document.getElementById('dealerSyncInfoToast');
@@ -4284,13 +5294,13 @@
               DEALER_DATA[prodKey] = baseList.map((baseRow) => {
                 const match = incoming.find((r) => r && r.id === baseRow.id);
                 if (!match) return { ...baseRow };
-                const sell = match.sell === null ? null : Number(match.sell);
-                const buy = match.buy === null ? null : Number(match.buy);
+                const sell = Number(match.sell);
+                const buy = Number(match.buy);
                 return {
                   ...baseRow,
                   ...match,
-                  sell: match.sell === null ? null : (Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell),
-                  buy: match.buy === null ? null : (Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy)
+                  sell: Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell,
+                  buy: Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy
                 };
               });
             }
@@ -4319,9 +5329,17 @@
     }
 
     document.getElementById('btnRefreshLive').addEventListener('click', async () => {
-      fetchLivePrices();
-      const ok = await fetchRepoPodaciJson();
-      if (!ok) syncDealersIfNewDay(true);
+      const rBtn = document.getElementById('btnRefreshLive');
+      if (rBtn) rBtn.classList.add('bg-emerald-400/15', 'text-emerald-300');
+      showConsoleActionHint('Osvežavam cene zlata, srebra i kurseve sa berze...', 'emerald', 6000);
+      try {
+        await fetchLivePrices();
+        const ok = await fetchRepoPodaciJson();
+        if (!ok) syncDealersIfNewDay(true);
+        showConsoleActionHint('Cene i kursevi su osveženi sa berze.', 'emerald', 3500);
+      } finally {
+        if (rBtn) setTimeout(() => rBtn.classList.remove('bg-emerald-400/15', 'text-emerald-300'), 600);
+      }
     });
 
     try {
@@ -4340,6 +5358,8 @@
     if ('serviceWorker' in navigator && window.location.protocol && window.location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
+  
+    try { updateChartsTheme((localStorage.getItem('zsi_color_mode') || 'dark') === 'light'); } catch (e) {}
   </script>
 </body>
 </html>
