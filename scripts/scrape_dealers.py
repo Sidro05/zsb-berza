@@ -13,59 +13,144 @@ HEADERS = {
 }
 
 
-def parse_rsd_numbers(text: str) -> list[int]:
-    nums = []
-    for raw in re.findall(r"\d{1,3}(?:[.\s]\d{3})+(?:,\d{2})?|\d{4,6}(?:,\d{2})?", text):
-        cleaned = re.sub(r"[^\d,]", "", raw).split(",")[0]
-        if cleaned.isdigit():
-            val = int(cleaned)
-            if 3000 <= val <= 2000000:
-                nums.append(val)
-    return nums
+def _to_int_rsd(raw: str) -> int | None:
+    if not raw:
+        return None
+    cleaned = re.sub(r"\s+", "", raw).split(",")[0].replace(".", "")
+    if cleaned.isdigit():
+        return int(cleaned)
+    return None
 
 
-def try_fetch_pair(url: str, min_val: int, max_val: int):
+def fetch_tavex_product(url: str, min_val: int, max_val: int) -> tuple[int, int] | None:
+    """Parse Tavex 1-4 pcs sell price and Kupujemo (buy) price from exact product page."""
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if not r.ok:
             return None
-        soup = BeautifulSoup(r.text, "html.parser")
-        text = soup.get_text(" ", strip=True)
-        vals = [v for v in parse_rsd_numbers(text) if min_val <= v <= max_val]
-        if len(vals) >= 2:
-            hi, lo = max(vals[:6]), min(vals[:6])
-            if hi > lo:
-                return hi, lo
+        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+
+        sell_v = None
+        for pat in (
+            r"1\s*-\s*4\.?\s*[-–:]?\s*([\d.\s]+)\s*din",
+            r"Vrednost proizvoda\s*\(1\s*kom\.?\)\s*[:\-]?\s*([\d.\s]+)\s*(?:din|RSD)",
+            r"Prodajemo\s*1\+\s*([\d.\s]+)\s*din",
+        ):
+            m = re.search(pat, text, re.I)
+            if m:
+                cand = _to_int_rsd(m.group(1))
+                if cand and min_val <= cand <= max_val:
+                    sell_v = cand
+                    break
+
+        buy_v = None
+        for pat in (
+            r"Kupujemo\s*[:\-]?\s*([\d.\s]+)\s*din",
+            r"Otkupna cena\s*[:\-]?\s*([\d.\s]+)\s*(?:din|RSD)",
+        ):
+            m = re.search(pat, text, re.I)
+            if m:
+                cand = _to_int_rsd(m.group(1))
+                if cand and min_val <= cand <= max_val:
+                    buy_v = cand
+                    break
+
+        if sell_v and buy_v and sell_v >= buy_v:
+            return sell_v, buy_v
     except Exception:
         pass
     return None
 
 
-def fetch_gaga_all() -> dict:
-    out = {}
+def fetch_zlatni_standard_product(url: str, min_val: int, max_val: int) -> tuple[int, int] | None:
+    """Parse Zlatni Standard Spot/Lager sell price and INSTANT otkup buy price."""
     try:
-        r = requests.get("https://www.menjacnicegaga.rs/sr/investiciono-zlato-i-srebro", headers=HEADERS, timeout=15)
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if not r.ok:
+            return None
+        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
+
+        sell_v = None
+        for pat in (
+            r"Spot\s*/\s*Lager\s*Prodajna\s*Cena\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"Lager osnovica\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            r"([\d.]+)\s*dinara\s*(?=SMART otkup|Lager|Dodaj u korpu)",
+        ):
+            m = re.search(pat, text, re.I)
+            if m:
+                cand = _to_int_rsd(m.group(1))
+                if cand and min_val <= cand <= max_val:
+                    sell_v = cand
+                    break
+
+        buy_v = None
+        m_buy = re.search(
+            r"INSTANT\s*otkup\s*[:\-]?\s*([\d.\s]+(?:,\d{2})?)\s*(?:dinara|din|RSD)",
+            text,
+            re.I,
+        )
+        if m_buy:
+            cand = _to_int_rsd(m_buy.group(1))
+            if cand and min_val <= cand <= max_val:
+                buy_v = cand
+
+        if sell_v and buy_v and sell_v >= buy_v:
+            return sell_v, buy_v
+    except Exception:
+        pass
+    return None
+
+
+def fetch_gaga_all() -> dict[str, tuple[int, int]]:
+    """Parse each Gaga product card independently without relying on neighbor product order."""
+    out: dict[str, tuple[int, int]] = {}
+    try:
+        r = requests.get(
+            "https://www.menjacnicegaga.rs/sr/investiciono-zlato-i-srebro",
+            headers=HEADERS,
+            timeout=15,
+        )
         if not r.ok:
             return out
-        text = BeautifulSoup(r.text, "html.parser").get_text(" ", strip=True)
-        patterns = {
-            "ah5": (r"Argor Heraeus poluga 5 g(.*?)Argor Heraeus poluga 10 g", 45000, 140000),
-            "ah10": (r"Argor Heraeus poluga 10 g(.*?)Argor Heraeus poluga 20 g", 90000, 260000),
-            "ah1oz": (r"Argor Heraeus poluga 1 unca(.*?)Argor Heraeus poluga 50 g", 260000, 750000),
-            "phil1oz": (r"Bečka Filharmonija srebro 1 oz(.*?)(?:Dodaci|Zašto investiciono|$)", 3500, 25000),
+        soup = BeautifulSoup(r.text, "html.parser")
+
+        specs = {
+            "ah5": (re.compile(r"Argor\s*Heraeus\s*poluga\s*5\s*g\b", re.I), 45000, 140000),
+            "ah10": (re.compile(r"Argor\s*Heraeus\s*poluga\s*10\s*g\b", re.I), 90000, 260000),
+            "ah1oz": (re.compile(r"Argor\s*Heraeus\s*poluga\s*1\s*unca\b", re.I), 260000, 750000),
+            "phil1oz": (re.compile(r"Bečka\s*Filharmonija\s*srebro\s*1\s*oz\b", re.I), 3500, 25000),
         }
-        for key, (pat, lo_b, hi_b) in patterns.items():
-            m = re.search(pat, text, re.S)
-            if not m:
+
+        for key, (title_re, lo_b, hi_b) in specs.items():
+            heading = soup.find(string=title_re)
+            if not heading:
                 continue
-            chunk = m.group(1)
-            sell_m = re.search(r"(\d{1,3}(?:\.\d{3})*)\s*RSD", chunk)
-            buy_m = re.search(r"Otkupljujemo za:\s*(\d{1,3}(?:\.\d{3})*)\s*RSD", chunk)
-            if sell_m and buy_m:
-                sell_v = int(sell_m.group(1).replace(".", ""))
-                buy_v = int(buy_m.group(1).replace(".", ""))
-                if lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
-                    out[key] = (sell_v, buy_v)
+            card = heading.find_parent(["article", "div", "section", "li"])
+            # Walk up until the container includes both a sell price and "Otkupljujemo za"
+            for _ in range(5):
+                if not card:
+                    break
+                card_txt = card.get_text(" ", strip=True)
+                if "Otkupljujemo za" in card_txt:
+                    break
+                card = card.find_parent(["article", "div", "section", "li"])
+            if not card:
+                continue
+
+            chunk = card.get_text(" ", strip=True)
+            # Only look at the slice starting at this product's title up to the next "Otkupljujemo za: ... RSD"
+            m_title = title_re.search(chunk)
+            if m_title:
+                chunk = chunk[m_title.start():]
+            m_buy = re.search(r"Otkupljujemo za:\s*([\d.\s]+)\s*RSD", chunk, re.I)
+            if not m_buy:
+                continue
+            buy_v = _to_int_rsd(m_buy.group(1))
+            before_buy = chunk[:m_buy.start()]
+            sell_matches = re.findall(r"([\d.]+)\s*RSD", before_buy, re.I)
+            sell_v = _to_int_rsd(sell_matches[-1]) if sell_matches else None
+            if sell_v and buy_v and lo_b <= sell_v <= hi_b and lo_b <= buy_v <= hi_b and sell_v >= buy_v:
+                out[key] = (sell_v, buy_v)
     except Exception:
         pass
     return out
@@ -138,18 +223,20 @@ def main():
     gaga_prices = fetch_gaga_all()
     targets = {
         "ah5": {
-            "tavex": ("https://tavex.rs/zlato/zlatna-poluga-5g-argor-heraeus/", 45000, 140000),
-            "zs": ("https://zlatnistandard.rs/proizvod/argor-heraeus-5g-zlatna-plocica/", 45000, 140000),
+            "tavex": (fetch_tavex_product, "https://tavex.rs/zlato/zlatna-poluga-5g-argor-heraeus/", 45000, 140000),
+            "zs": (fetch_zlatni_standard_product, "https://zlatnistandard.rs/proizvod/argor-heraeus-5g-zlatna-plocica/", 45000, 140000),
         },
         "ah10": {
-            "tavex": ("https://tavex.rs/zlato/", 90000, 260000),
-            "zs": ("https://zlatnistandard.rs/proizvod/argor-heraeus-10g-zlatna-plocica/", 90000, 260000),
+            "tavex": (fetch_tavex_product, "https://tavex.rs/zlato/zlatna-poluga-10g-argor-heraeus/", 90000, 260000),
+            "zs": (fetch_zlatni_standard_product, "https://zlatnistandard.rs/proizvod/argor-heraeus-10g-zlatna-plocica/", 90000, 260000),
         },
         "ah1oz": {
-            "zs": ("https://zlatnistandard.rs/proizvod/argor-heraeus-1-oz-zlatna-poluga/", 260000, 750000),
+            "tavex": (fetch_tavex_product, "https://tavex.rs/zlato/zlatna-poluga-1oz-argor-heraeus/", 260000, 750000),
+            "zs": (fetch_zlatni_standard_product, "https://zlatnistandard.rs/proizvod/argor-heraeus-1-oz-zlatna-poluga/", 260000, 750000),
         },
         "phil1oz": {
-            "tavex": ("https://tavex.rs/srebro/1-unce-austrijska-filharmonija/", 3500, 25000),
+            "tavex": (fetch_tavex_product, "https://tavex.rs/srebro/1-unce-austrijska-filharmonija/", 3500, 25000),
+            "zs": None,  # Zlatni Standard nema srebrnjak Filharmoniju 1 oz u ponudi
         },
     }
 
@@ -157,21 +244,39 @@ def main():
         rows = dealers.get(prod_key, [])
         for row in rows:
             rid = row.get("id")
+            if rid == "as":
+                row["sell"] = None
+                row["buy"] = None
+                row["stale"] = False
+                row["unavailable"] = True
+                row["note"] = "Cena na upit"
+                continue
             if rid == "gaga":
                 if prod_key in gaga_prices:
                     row["sell"], row["buy"] = gaga_prices[prod_key]
+                    row["stale"] = False
+                    row["unavailable"] = False
+                    row.pop("note", None)
                 else:
-                    row["sell"], row["buy"] = None, None
+                    row["stale"] = True
                 continue
             t = prod_targets.get(rid)
-            if not t:
-                row["sell"], row["buy"] = None, None
+            if t is None:
+                row["sell"] = None
+                row["buy"] = None
+                row["stale"] = False
+                row["unavailable"] = True
+                row["note"] = "Nema u ponudi"
                 continue
-            pair = try_fetch_pair(*t)
+            fn, url, min_v, max_v = t
+            pair = fn(url, min_v, max_v)
             if pair:
                 row["sell"], row["buy"] = pair
+                row["stale"] = False
+                row["unavailable"] = False
+                row.pop("note", None)
             else:
-                row["sell"], row["buy"] = None, None
+                row["stale"] = True
 
     spot = fetch_spot_and_fx()
     if spot:
