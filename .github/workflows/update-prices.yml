@@ -1,8 +1,8 @@
-name: ZSB Dnevno azuriranje cena
+name: ZSB Automatsko azuriranje cena
 
 on:
   schedule:
-    - cron: '0 8,12,16,20 * * *'
+    - cron: '0 7-20 * * 1-5'
   workflow_dispatch:
 
 permissions:
