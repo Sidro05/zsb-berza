@@ -4,18 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZSB · Zlato &amp; Srebro Berza</title>
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
   <meta name="theme-color" content="#06283d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Zlato &amp; Srebro" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='52' cy='64' r='28' fill='%23fbbf24'/%3E%3Ccircle cx='78' cy='64' r='24' fill='%23cbd5e1' stroke='%230f172a' stroke-width='4'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f172a'/%3E%3Ccircle cx='52' cy='64' r='28' fill='%23fbbf24'/%3E%3Ccircle cx='78' cy='64' r='24' fill='%23cbd5e1' stroke='%230f172a' stroke-width='4'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root, html, body, body.ui-light, body.theme-snow { color-scheme: only light !important; forced-color-adjust: none !important; }
     html { font-size: 18px; }
     @media (min-width: 640px) { html { font-size: 18.5px; } }
     input[readonly] {
@@ -170,6 +173,7 @@
     #zsbBrandPill .zsb-brand-title {
       color: #fcd34d !important;
     }
+    body.theme-snow { background-color: #f8fafc !important; background-image: linear-gradient(135deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%) !important; }
     body.theme-snow section {
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
     }
@@ -684,6 +688,29 @@
     body.ui-light #exchangeDetailsDrawer {
       background: #f1f5f9 !important;
     }
+    body.ui-light #exchangeDetailsDrawer .bg-slate-900\/80,
+    body.ui-light #exchangeDetailsDrawer .bg-slate-900\/70 {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.ui-light #exchangeDetailsDrawer .bg-slate-950\/80 {
+      background: #f8fafc !important;
+      border-color: #94a3b8 !important;
+    }
+    body.ui-light #ratioMinInput,
+    body.ui-light #ratioMaxInput {
+      color: #0f172a !important;
+    }
+    body.ui-light #auAgRatioDetail {
+      color: #b45309 !important;
+    }
+    body.ui-light #marketSessionDetail {
+      color: #047857 !important;
+    }
+    body.ui-light #btnRefreshLive[class*="bg-emerald-400/15"] {
+      background: #d1fae5 !important;
+      color: #065f46 !important;
+    }
     body.ui-light #btnNotify,
     body.ui-light #btnRefreshLive {
       color: #0f172a !important;
@@ -736,7 +763,9 @@
       color: #1d4ed8 !important;
       font-weight: 800;
     }
-    body.ui-light #consoleActionHint { background: #f1f5f9 !important; color: #0f172a !important; }
+    body.ui-light #alarmTickerWrap { background: #f1f5f9 !important; }
+    body.ui-light #alarmTickerTrack .alarm-neg { color: #dc2626 !important; }
+    body.ui-light #alarmTickerTrack .alarm-pos { color: #059669 !important; }
     body.ui-light #btnNotifyDot {
       --tw-ring-color: #f8fafc !important;
     }
@@ -966,20 +995,11 @@
                 </svg>
               </button>
             </div>
-            <!-- Objašnjenje koje se prikazuje samo kada se pritisne dugme -->
-            <div id="consoleActionHint" class="hidden px-3 py-2 bg-slate-950/75 text-[11px] text-slate-200 flex items-center justify-between gap-2">
-              <span id="consoleActionHintText" class="leading-snug"></span>
-              <button id="consoleActionHintClose" type="button" aria-label="Zatvori objašnjenje" class="text-slate-400 hover:text-white text-xs font-bold px-1 shrink-0">✕</button>
+            <!-- Pokretna traka za aktivne/zadate alarme (prazna kada nema alarma) -->
+            <div id="alarmTickerWrap" class="zsb-ticker-wrap min-h-[26px] w-full overflow-hidden bg-slate-950/65 flex items-center select-none">
+              <div id="alarmTickerTrack" class="zsb-ticker-track text-[11px] font-bold tracking-wide tabular-nums whitespace-nowrap"></div>
             </div>
           </div>
-          </div>
-
-          <div id="inAppAlarmBanner" class="hidden rounded-xl bg-amber-500/15 border border-amber-400/45 px-3 py-2 text-xs text-amber-100 flex items-start justify-between gap-2">
-            <div class="space-y-0.5">
-              <div id="inAppAlarmTitle" class="font-bold text-amber-300"></div>
-              <div id="inAppAlarmBody" class="text-[11px] text-amber-100/90 leading-snug"></div>
-            </div>
-            <button id="inAppAlarmCloseBtn" type="button" aria-label="Zatvori alarm" class="text-amber-300/80 hover:text-white text-sm font-bold px-1 shrink-0">✕</button>
           </div>
 
           <!-- Klizno dugme: Kursevi valuta -->
@@ -1180,7 +1200,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-slate-900 pointer-events-none"></span>
                   </button>
                 </div>
-                <div class="relative h-48">
+                <div class="relative h-48 w-full overflow-hidden">
                   <canvas id="xauRangeChart"></canvas>
                 </div>
                 <div class="pt-2 border-t border-blue-900/50 flex items-center justify-between gap-2 text-xs tabular-nums">
@@ -1273,7 +1293,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-slate-900 pointer-events-none"></span>
                   </button>
                 </div>
-                <div class="relative h-48">
+                <div class="relative h-48 w-full overflow-hidden">
                   <canvas id="xagRangeChart"></canvas>
                 </div>
                 <div class="pt-2 border-t border-blue-900/50 flex items-center justify-between gap-2 text-xs tabular-nums">
@@ -1355,7 +1375,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-slate-900 pointer-events-none"></span>
             </button>
           </div>
-          <div class="relative h-72">
+          <div class="relative h-72 w-full overflow-hidden">
             <canvas id="goldChart"></canvas>
           </div>
         </div>
@@ -1380,7 +1400,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-slate-900 pointer-events-none"></span>
             </button>
           </div>
-          <div class="relative h-72">
+          <div class="relative h-72 w-full overflow-hidden">
             <canvas id="silverChart"></canvas>
           </div>
         </div>
@@ -1478,13 +1498,13 @@
         </div>
         <div id="dealerSubtitle" class="text-xs font-medium text-slate-300">Cene investicionih proizvoda u Srbiji (RSD)</div>
         <div class="flex flex-col items-center gap-1.5 pt-0.5">
-          <button id="dealerSyncInfoBtn" type="button" aria-expanded="false" title="Dodirni za objašnjenje dnevnog usklađivanja"
+          <button id="dealerSyncInfoBtn" type="button" aria-expanded="false" title="Dodirni za objašnjenje dnevnog ažuriranja"
             class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 hover:border-emerald-300/60 text-[11px] text-emerald-300/95 font-medium transition cursor-pointer">
-            <span id="dealerSyncStatus" class="tabular-nums">09.12.2026 17:00</span>
+            <span id="dealerSyncStatus" class="tabular-nums">10.12.2026 17:15</span>
             <span class="text-[11px] text-emerald-200/80 font-bold" aria-hidden="true">ⓘ</span>
           </button>
           <div id="dealerSyncInfoToast" class="hidden max-w-md rounded-xl bg-slate-900/95 border border-emerald-400/30 px-3.5 py-2 text-[11px] text-slate-200 leading-relaxed shadow-lg">
-            Cene trgovaca se automatski osvežavaju <strong class="text-emerald-300">4× dnevno</strong> (09, 13, 17 i 21h).
+            Cene trgovaca se automatski osvežavaju <strong class="text-emerald-300">svakog sata radnim danima</strong> (pon–pet, 08:00–21:00). Pritiskom na dugme <strong class="text-emerald-300">Osveži</strong> odmah učitavaš najnovije cene.
           </div>
         </div>
       </div>
@@ -1657,7 +1677,7 @@
             </div>
           </div>
 
-          <div class="relative h-72">
+          <div class="relative h-72 w-full overflow-hidden">
             <canvas id="forecastChart"></canvas>
           </div>
 
@@ -1981,55 +2001,55 @@
 
     const BASE_DEALER_DATA = {
       ah5: [
-        { id: 'gaga', name: 'Gaga', sell: 71214, buy: 65678 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 71500, buy: 66200 },
-        { id: 'tavex', name: 'Tavex', sell: 71800, buy: 66500 },
-        { id: 'as', name: 'Zlatara AS', sell: 72100, buy: 65900 }
+        { id: 'gaga', name: 'Gaga', sell: 71005, buy: 65504, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: 71307, buy: 66249, stale: false, unavailable: false },
+        { id: 'tavex', name: 'Tavex', sell: 71702, buy: 68199, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ],
       ah10: [
-        { id: 'gaga', name: 'Gaga', sell: 138045, buy: 131356 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 138500, buy: 132000 },
-        { id: 'tavex', name: 'Tavex', sell: 138900, buy: 132400 },
-        { id: 'as', name: 'Zlatara AS', sell: 139400, buy: 131000 }
+        { id: 'gaga', name: 'Gaga', sell: 137625, buy: 131008, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: 138734, buy: 130608, stale: false, unavailable: false },
+        { id: 'tavex', name: 'Tavex', sell: 139732, buy: 133646, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ],
       ah1oz: [
-        { id: 'gaga', name: 'Gaga', sell: 435500, buy: 415000 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 434900, buy: 416000 },
-        { id: 'tavex', name: 'Tavex', sell: 434743, buy: 416347 },
-        { id: 'as', name: 'Zlatara AS', sell: 436200, buy: 414500 }
+        { id: 'gaga', name: 'Gaga', sell: 425641, buy: 407480, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: 430975, buy: 409014, stale: false, unavailable: false },
+        { id: 'tavex', name: 'Tavex', sell: 429709, buy: 412822, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ],
       phil1oz: [
-        { id: 'gaga', name: 'Gaga', sell: 9098, buy: 6640 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 7650, buy: 5400 },
-        { id: 'tavex', name: 'Tavex', sell: 7315, buy: 5256 },
-        { id: 'as', name: 'Zlatara AS', sell: 7890, buy: 5350 }
+        { id: 'gaga', name: 'Gaga', sell: 7220, buy: 4733, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: null, buy: null, stale: false, unavailable: true, note: 'Nema u ponudi' },
+        { id: 'tavex', name: 'Tavex', sell: 6959, buy: 4999, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ]
     };
 
     const DEALER_DATA = {
       ah5: [
-        { id: 'gaga', name: 'Gaga', sell: 71214, buy: 65678 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 71500, buy: 66200 },
-        { id: 'tavex', name: 'Tavex', sell: 71800, buy: 66500 },
-        { id: 'as', name: 'Zlatara AS', sell: 72100, buy: 65900 }
+        { id: 'gaga', name: 'Gaga', sell: 71005, buy: 65504, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: 71307, buy: 66249, stale: false, unavailable: false },
+        { id: 'tavex', name: 'Tavex', sell: 71702, buy: 68199, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ],
       ah10: [
-        { id: 'gaga', name: 'Gaga', sell: 138045, buy: 131356 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 138500, buy: 132000 },
-        { id: 'tavex', name: 'Tavex', sell: 138900, buy: 132400 },
-        { id: 'as', name: 'Zlatara AS', sell: 139400, buy: 131000 }
+        { id: 'gaga', name: 'Gaga', sell: 137625, buy: 131008, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: 138734, buy: 130608, stale: false, unavailable: false },
+        { id: 'tavex', name: 'Tavex', sell: 139732, buy: 133646, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ],
       ah1oz: [
-        { id: 'gaga', name: 'Gaga', sell: 435500, buy: 415000 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 434900, buy: 416000 },
-        { id: 'tavex', name: 'Tavex', sell: 434743, buy: 416347 },
-        { id: 'as', name: 'Zlatara AS', sell: 436200, buy: 414500 }
+        { id: 'gaga', name: 'Gaga', sell: 425641, buy: 407480, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: 430975, buy: 409014, stale: false, unavailable: false },
+        { id: 'tavex', name: 'Tavex', sell: 429709, buy: 412822, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ],
       phil1oz: [
-        { id: 'gaga', name: 'Gaga', sell: 9098, buy: 6640 },
-        { id: 'zs', name: 'Zlatni Standard', sell: 7650, buy: 5400 },
-        { id: 'tavex', name: 'Tavex', sell: 7315, buy: 5256 },
-        { id: 'as', name: 'Zlatara AS', sell: 7890, buy: 5350 }
+        { id: 'gaga', name: 'Gaga', sell: 7220, buy: 4733, stale: false, unavailable: false },
+        { id: 'zs', name: 'Zlatni Standard', sell: null, buy: null, stale: false, unavailable: true, note: 'Nema u ponudi' },
+        { id: 'tavex', name: 'Tavex', sell: 6959, buy: 4999, stale: false, unavailable: false },
+        { id: 'as', name: 'Zlatara AS', sell: null, buy: null, stale: false, unavailable: true, note: 'Cena na upit' }
       ]
     };
 
@@ -2098,11 +2118,22 @@
               DEALER_DATA[k] = baseList.map((baseRow) => {
                 const match = savedList.find((r) => r && r.id === baseRow.id);
                 if (!match) return { ...baseRow };
-                const sell = Number(match.sell);
-                const buy = Number(match.buy);
+                if (match.unavailable) {
+                  return {
+                    ...baseRow,
+                    ...match,
+                    sell: null,
+                    buy: null,
+                    stale: false,
+                    unavailable: true
+                  };
+                }
+                const sell = match.sell === null ? null : Number(match.sell);
+                const buy = match.buy === null ? null : Number(match.buy);
                 return {
                   ...baseRow,
                   ...match,
+                  unavailable: false,
                   sell: Number.isFinite(sell) && sell > 0 ? sell : baseRow.sell,
                   buy: Number.isFinite(buy) && buy > 0 ? buy : baseRow.buy
                 };
@@ -2306,6 +2337,7 @@
           try { if (typeof silverChart !== 'undefined' && silverChart) silverChart.resize(); } catch (err) {}
           try { if (typeof xauRangeChartInstance !== 'undefined' && xauRangeChartInstance) xauRangeChartInstance.resize(); } catch (err) {}
           try { if (typeof xagRangeChartInstance !== 'undefined' && xagRangeChartInstance) xagRangeChartInstance.resize(); } catch (err) {}
+          try { if (typeof forecastChart !== 'undefined' && forecastChart) forecastChart.resize(); } catch (err) {}
         }, 60);
       }
     });
@@ -2337,27 +2369,45 @@
 
     function renderDealers() {
       const rows = DEALER_DATA[activeProduct];
-      const validSells = rows.map(r => r.sell).filter(v => Number.isFinite(v) && v > 0);
-      const validBuys = rows.map(r => r.buy).filter(v => Number.isFinite(v) && v > 0);
+      const validSells = rows.filter(r => !r.unavailable && Number.isFinite(r.sell) && r.sell > 0).map(r => r.sell);
+      const validBuys = rows.filter(r => !r.unavailable && Number.isFinite(r.buy) && r.buy > 0).map(r => r.buy);
       const minSell = validSells.length ? Math.min(...validSells) : null;
       const maxBuy = validBuys.length ? Math.max(...validBuys) : null;
 
       const container = document.getElementById('dealerTableBody');
       container.innerHTML = rows.map((row) => {
-        const spread = Number.isFinite(row.sell) && Number.isFinite(row.buy) ? row.sell - row.buy : null;
+        const isUnavailable = Boolean(row.unavailable) || !Number.isFinite(row.sell) || row.sell <= 0;
+        const isStale = !isUnavailable && Boolean(row.stale);
+        const spread = !isUnavailable && Number.isFinite(row.sell) && Number.isFinite(row.buy) ? row.sell - row.buy : null;
         const spreadPct = spread !== null && row.sell > 0 ? (spread / row.sell) * 100 : null;
-        const isBestSell = minSell !== null && row.sell === minSell;
-        const isBestBuy = maxBuy !== null && row.buy === maxBuy;
+        const isBestSell = !isUnavailable && minSell !== null && row.sell === minSell;
+        const isBestBuy = !isUnavailable && maxBuy !== null && row.buy === maxBuy;
 
         const badges = [];
-        if (isBestSell) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Najniža<br>prodajna</span>');
-        if (isBestBuy) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-sky-500/15 text-sky-300 border border-sky-400/30">Najviši<br>otkup</span>');
+        if (isUnavailable) {
+          const noteLabel = row.note || 'Nema u ponudi';
+          badges.push(`<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-slate-700/40 text-slate-300 border border-slate-600/50">${noteLabel}</span>`);
+        } else {
+          if (isBestSell) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Najniža<br>prodajna</span>');
+          if (isBestBuy) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-sky-500/15 text-sky-300 border border-sky-400/30">Najviši<br>otkup</span>');
+          if (isStale) badges.push('<span class="inline-flex items-center justify-center text-center px-1.5 py-0.5 rounded text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wide leading-[1.1] bg-amber-500/15 text-amber-300 border border-amber-400/35">Stara cena</span>');
+        }
 
-        const cardBorder = isBestSell
-          ? 'border-emerald-500/40 border-l-4 border-l-emerald-400 bg-gradient-to-r from-[#07182d]/95 via-[#091a34]/90 to-emerald-950/25'
-          : (isBestBuy
-            ? 'border-sky-500/40 border-l-4 border-l-sky-400 bg-gradient-to-r from-[#07182d]/95 via-[#091a34]/90 to-sky-950/25'
-            : 'border-slate-800/85 border-l-4 border-l-slate-700/80 bg-gradient-to-r from-[#061226]/90 to-[#0a1932]/85');
+        const cardBorder = isUnavailable
+          ? 'border-slate-800/70 border-l-4 border-l-slate-700/60 bg-gradient-to-r from-[#061226]/70 to-[#0a1932]/65 opacity-80'
+          : (isBestSell
+            ? 'border-emerald-500/40 border-l-4 border-l-emerald-400 bg-gradient-to-r from-[#07182d]/95 via-[#091a34]/90 to-emerald-950/25'
+            : (isBestBuy
+              ? 'border-sky-500/40 border-l-4 border-l-sky-400 bg-gradient-to-r from-[#07182d]/95 via-[#091a34]/90 to-sky-950/25'
+              : 'border-slate-800/85 border-l-4 border-l-slate-700/80 bg-gradient-to-r from-[#061226]/90 to-[#0a1932]/85'));
+
+        const sellHtml = isUnavailable
+          ? `<span class="text-xs font-semibold text-slate-400">${row.note || 'Nema u ponudi'}</span>`
+          : `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.sell, 0)}</span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>`;
+
+        const buyHtml = isUnavailable
+          ? `<span class="text-xs font-semibold text-slate-500">—</span>`
+          : `<span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.buy, 0)}</span><span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>`;
 
         return `
           <div class="rounded-2xl border ${cardBorder} px-3.5 py-2 flex items-center justify-between gap-3 shadow-md shadow-black/25 transition hover:border-slate-600/80">
@@ -2367,12 +2417,10 @@
             </div>
             <div class="shrink-0 flex flex-col items-end gap-1 tabular-nums">
               <div class="w-[140px] sm:w-[168px] rounded-lg border ${isBestSell ? 'border-emerald-400/55 bg-emerald-500/12 text-emerald-300 shadow-inner shadow-emerald-500/10' : 'border-slate-700/85 bg-[#040f24]/90 text-white'} px-2.5 py-0.5 flex items-baseline justify-end gap-1">
-                <span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.sell, 0)}</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>
+                ${sellHtml}
               </div>
               <div class="w-[140px] sm:w-[168px] rounded-lg border ${isBestBuy ? 'border-sky-400/55 bg-sky-500/12 text-sky-300 shadow-inner shadow-sky-500/10' : 'border-slate-700/85 bg-[#040f24]/90 text-slate-100'} px-2.5 py-0.5 flex items-baseline justify-end gap-1">
-                <span class="text-sm sm:text-[15px] font-extrabold tracking-tight">${fmtNum(row.buy, 0)}</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">RSD</span>
+                ${buyHtml}
               </div>
               <div class="w-[140px] sm:w-[168px] rounded-lg border border-slate-800/90 bg-slate-950/75 px-2.5 py-0.5 text-right text-[11px] font-semibold text-slate-300">
                 ${spread !== null ? `${fmtNum(spread, 0)} RSD <span class="text-slate-400 font-normal">(${fmtNum(spreadPct, 1)}%)</span>` : '—'}
@@ -3074,12 +3122,14 @@
         badgeEl.textContent = 'Status: —';
       }
 
-      if (Number.isFinite(current) && basePrice > 0) {
-        const totalPct = ((current - basePrice) / basePrice) * 100;
-        totalEl.textContent = fmtPct(totalPct);
-        totalEl.className = `font-bold ${totalPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-      } else {
-        totalEl.textContent = '—';
+      if (totalEl) {
+        if (Number.isFinite(current) && basePrice > 0) {
+          const totalPct = ((current - basePrice) / basePrice) * 100;
+          totalEl.textContent = fmtPct(totalPct);
+          totalEl.className = `font-bold ${totalPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        } else {
+          totalEl.textContent = '—';
+        }
       }
 
       if (chartInstance && Number.isFinite(current)) {
@@ -3500,17 +3550,7 @@
             hintEl.textContent = alertType === 'min' ? '● Ispod donjeg praga!' : '● Iznad gornjeg praga!';
             hintEl.className = 'text-[10px] font-bold text-amber-300';
           }
-          if (ratioAlarmState.lastAlertType !== alertType) {
-            ratioAlarmState.lastAlertType = alertType;
-            const b = document.getElementById('inAppAlarmBanner');
-            const t = document.getElementById('inAppAlarmTitle');
-            const bd = document.getElementById('inAppAlarmBody');
-            if (b && t && bd) {
-              t.textContent = 'Au/Ag RATIO Alarm';
-              bd.textContent = alertMsg;
-              b.classList.remove('hidden');
-            }
-          }
+          ratioAlarmState.lastAlertType = alertType;
         } else {
           ratioAlarmState.lastAlertType = '';
           if (hintEl) {
@@ -3553,6 +3593,65 @@
       document.querySelectorAll('.ticker-xag-text').forEach((el) => { el.textContent = xagTxt; });
       document.querySelectorAll('.ticker-ratio-text').forEach((el) => { el.textContent = ratioStr; });
       document.querySelectorAll('.ticker-eur-text').forEach((el) => { el.textContent = `${fmtNum(eurRsd, 2)} RSD`; });
+      updateAlarmTicker(ratio);
+    }
+
+    function updateAlarmTicker(currentRatio) {
+      const track = document.getElementById('alarmTickerTrack');
+      if (!track) return;
+      const items = [];
+
+      if (inAppAlarmEnabled) {
+        const metals = [
+          { code: 'XAU', curId: 'xauCurrent', prevId: 'xauPrev', weekRef: WEEKLY_BASE_PRICES.xau },
+          { code: 'XAG', curId: 'xagCurrent', prevId: 'xagPrev', weekRef: WEEKLY_BASE_PRICES.xag }
+        ];
+        metals.forEach((m) => {
+          const cur = parseFloat(document.getElementById(m.curId)?.value);
+          const prev = parseFloat(document.getElementById(m.prevId)?.value);
+          if (Number.isFinite(cur) && Number.isFinite(prev) && prev > 0) {
+            const dp = ((cur - prev) / prev) * 100;
+            if (Math.abs(dp) >= DAILY_ALARM_PCT) {
+              items.push({ text: `ALARM ${m.code} (DAN): ${fmtPct(dp)}`, pos: dp >= 0 });
+            }
+          }
+          if (Number.isFinite(cur) && Number.isFinite(m.weekRef) && m.weekRef > 0) {
+            const wp = ((cur - m.weekRef) / m.weekRef) * 100;
+            if (Math.abs(wp) >= WEEKLY_ALARM_PCT) {
+              items.push({ text: `ALARM ${m.code} (7D): ${fmtPct(wp)}`, pos: wp >= 0 });
+            }
+          }
+        });
+      }
+
+      if (ratioAlarmState.enabled && Number.isFinite(currentRatio)) {
+        if (currentRatio <= ratioAlarmState.min) {
+          items.push({
+            text: `ALARM AU/AG RATIO PAD: ${fmtNum(currentRatio, 1)} (≤ ${fmtNum(ratioAlarmState.min, 1)})`,
+            pos: false
+          });
+        } else if (currentRatio >= ratioAlarmState.max) {
+          items.push({
+            text: `ALARM AU/AG RATIO RAST: ${fmtNum(currentRatio, 1)} (≥ ${fmtNum(ratioAlarmState.max, 1)})`,
+            pos: true
+          });
+        }
+      }
+
+      if (items.length === 0) {
+        track.innerHTML = '';
+        return;
+      }
+
+      const rowHtml = items.map((it) => {
+        const cls = it.pos ? 'alarm-pos text-emerald-400' : 'alarm-neg text-rose-400';
+        return `<span class="${cls} font-bold">${it.text}</span>`;
+      }).join('<span class="text-slate-500">•</span>');
+
+      track.innerHTML = `
+        <span class="zsb-ticker-copy inline-flex items-center gap-4 px-3">${rowHtml}</span>
+        <span class="zsb-ticker-copy inline-flex items-center gap-4 px-3" aria-hidden="true">${rowHtml}</span>
+      `;
     }
 
     function recalculateAll() {
@@ -4791,30 +4890,7 @@
       }
     }
 
-    let consoleHintTimer = null;
-    function showConsoleActionHint(text, tone = 'amber', durationMs = 4500) {
-      const box = document.getElementById('consoleActionHint');
-      const txt = document.getElementById('consoleActionHintText');
-      if (!box || !txt) return;
-      txt.textContent = text;
-      const toneCls = tone === 'emerald'
-        ? 'text-emerald-200'
-        : tone === 'slate'
-          ? 'text-slate-300'
-          : 'text-amber-200';
-      box.className = `px-3 py-2 bg-slate-950/75 text-[11px] flex items-center justify-between gap-2 ${toneCls}`;
-      clearTimeout(consoleHintTimer);
-      if (durationMs > 0) {
-        consoleHintTimer = setTimeout(() => box.classList.add('hidden'), durationMs);
-      }
-    }
-    const consoleActionHintClose = document.getElementById('consoleActionHintClose');
-    if (consoleActionHintClose) {
-      consoleActionHintClose.addEventListener('click', () => {
-        const box = document.getElementById('consoleActionHint');
-        if (box) box.classList.add('hidden');
-      });
-    }
+
 
     function updateAlarmButtonUI() {
       const btn = document.getElementById('btnNotify');
@@ -4837,7 +4913,6 @@
     function sendAlarmNotification(title, body, autoHideMs = 0) {
       if (inAppAlarmEnabled) {
         playAlarmBeep();
-        showInAppAlarmBanner(title, body, autoHideMs);
       }
       try {
         if ('Notification' in window && Notification.permission === 'granted') {
@@ -4846,33 +4921,19 @@
       } catch (e) {}
     }
 
-    const inAppCloseBtn = document.getElementById('inAppAlarmCloseBtn');
-    if (inAppCloseBtn) {
-      inAppCloseBtn.addEventListener('click', () => {
-        const banner = document.getElementById('inAppAlarmBanner');
-        if (banner) banner.classList.add('hidden');
-      });
-    }
-
     updateAlarmButtonUI();
 
     document.getElementById('btnNotify').addEventListener('click', async () => {
       inAppAlarmEnabled = !inAppAlarmEnabled;
       try { localStorage.setItem(IN_APP_ALARM_KEY, inAppAlarmEnabled ? '1' : '0'); } catch (e) {}
       updateAlarmButtonUI();
-
+      updateExchangeConsole();
       if (inAppAlarmEnabled) {
-        playAlarmBeep();
-        showConsoleActionHint('Alarmi uključeni — prati dnevni (±3%) i nedeljni (±5%) prag za zlato i srebro.', 'amber', 4500);
         try {
           if ('Notification' in window && Notification.permission === 'default') {
             await Notification.requestPermission();
           }
         } catch (e) {}
-      } else {
-        showConsoleActionHint('Alarmi isključeni — dodirni zvonce ponovo za upozorenja.', 'slate', 3500);
-        const banner = document.getElementById('inAppAlarmBanner');
-        if (banner) banner.classList.add('hidden');
       }
     });
 
@@ -5044,22 +5105,25 @@
     }
 
     function getLastDealerSlotStr() {
-      const now = new Date();
-      const slots = [9, 13, 17, 21];
-      const h = now.getHours();
-      let chosenHour = null;
-      for (let i = slots.length - 1; i >= 0; i--) {
-        if (h >= slots[i]) { chosenHour = slots[i]; break; }
-      }
-      const d = new Date(now);
-      if (chosenHour === null) {
+      const d = new Date();
+      const day = d.getDay();
+      let h = d.getHours();
+      if (day === 0) {
+        d.setDate(d.getDate() - 2);
+        h = 21;
+      } else if (day === 6) {
         d.setDate(d.getDate() - 1);
-        chosenHour = 21;
+        h = 21;
+      } else if (h < 8) {
+        d.setDate(d.getDate() - (day === 1 ? 3 : 1));
+        h = 21;
+      } else if (h > 21) {
+        h = 21;
       }
       const dd = String(d.getDate()).padStart(2, '0');
       const mm = String(d.getMonth() + 1).padStart(2, '0');
       const yyyy = d.getFullYear();
-      const hh = String(chosenHour).padStart(2, '0');
+      const hh = String(h).padStart(2, '0');
       return `${dd}.${mm}.${yyyy} ${hh}:00`;
     }
     const PODACI_UPDATED_KEY = 'zsi_podaci_updated_v1';
@@ -5331,12 +5395,10 @@
     document.getElementById('btnRefreshLive').addEventListener('click', async () => {
       const rBtn = document.getElementById('btnRefreshLive');
       if (rBtn) rBtn.classList.add('bg-emerald-400/15', 'text-emerald-300');
-      showConsoleActionHint('Osvežavam cene zlata, srebra i kurseve sa berze...', 'emerald', 6000);
       try {
         await fetchLivePrices();
         const ok = await fetchRepoPodaciJson();
         if (!ok) syncDealersIfNewDay(true);
-        showConsoleActionHint('Cene i kursevi su osveženi sa berze.', 'emerald', 3500);
       } finally {
         if (rBtn) setTimeout(() => rBtn.classList.remove('bg-emerald-400/15', 'text-emerald-300'), 600);
       }
