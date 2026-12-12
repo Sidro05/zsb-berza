@@ -1,5 +1,7 @@
 import json
+import html as html_lib
 import re
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -216,6 +218,64 @@ def fetch_spot_and_fx() -> dict:
     return spot
 
 
+
+
+def fetch_market_news(max_items: int = 6) -> list[dict]:
+    """Fetch latest gold & silver headlines from Bloomberg & open metals RSS feeds."""
+    feeds = [
+        ("Bloomberg", "https://news.google.com/rss/search?q=site:bloomberg.com+(gold+OR+silver)+when:7d&hl=en-US&gl=US&ceid=US:en"),
+        ("Kitco", "https://news.google.com/rss/search?q=site:kitco.com+(gold+OR+silver)+when:5d&hl=en-US&gl=US&ceid=US:en"),
+        ("Berza", "https://news.google.com/rss/search?q=(gold+price+OR+silver+price)+(Fed+OR+COMEX+OR+dollar)+when:3d&hl=en-US&gl=US&ceid=US:en"),
+    ]
+    items: list[dict] = []
+    seen_titles: set[str] = set()
+
+    for default_source, feed_url in feeds:
+        if len(items) >= max_items:
+            break
+        try:
+            r = requests.get(feed_url, headers=HEADERS, timeout=12)
+            if not r.ok:
+                continue
+            root = ET.fromstring(r.content)
+            for item in root.findall("./channel/item"):
+                raw_title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub_raw = (item.findtext("pubDate") or "").strip()
+                src_el = item.find("source")
+                src_name = (src_el.text or "").strip() if src_el is not None and src_el.text else default_source
+                if not raw_title or not link:
+                    continue
+                # Strip trailing " - Source Name" added by Google News RSS
+                clean_title = re.sub(r"\s+[\-–|]\s+[^\-–|]{2,40}$", "", html_lib.unescape(raw_title)).strip()
+                norm_key = re.sub(r"\W+", "", clean_title.lower())[:50]
+                if not clean_title or norm_key in seen_titles:
+                    continue
+                seen_titles.add(norm_key)
+                if len(clean_title) > 110:
+                    clean_title = clean_title[:107].rstrip() + "..."
+                time_str = ""
+                if pub_raw:
+                    m_t = re.search(r"(\d{2}:\d{2})", pub_raw)
+                    if m_t:
+                        time_str = m_t.group(1)
+                if "bloomberg" in src_name.lower():
+                    src_name = "Bloomberg"
+                elif "kitco" in src_name.lower():
+                    src_name = "Kitco"
+                items.append({
+                    "title": clean_title,
+                    "source": src_name[:24],
+                    "url": link,
+                    "time": time_str,
+                })
+                if len(items) >= max_items:
+                    break
+        except Exception:
+            continue
+
+    return items
+
 def main():
     data = json.loads(PODACI_PATH.read_text(encoding="utf-8"))
     dealers = data.get("dealers", {})
@@ -283,6 +343,10 @@ def main():
         prev_spot = data.get("spot") if isinstance(data.get("spot"), dict) else {}
         prev_spot.update(spot)
         data["spot"] = prev_spot
+
+    news_items = fetch_market_news()
+    if news_items:
+        data["news"] = news_items
 
     now_bg = datetime.now(ZoneInfo("Europe/Belgrade")).strftime("%d.%m.%Y %H:%M")
     data["updated"] = now_bg
