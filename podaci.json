@@ -1,5 +1,5 @@
 {
-  "updated": "10.12.2026 17:15",
+  "updated": "12.12.2026 15:00",
   "dealers": {
     "ah5": [
       {
@@ -7,22 +7,22 @@
         "name": "Gaga",
         "sell": 71005,
         "buy": 65504,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 71307,
-        "buy": 66249,
+        "sell": 71219,
+        "buy": 66169,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 71702,
-        "buy": 68199,
+        "sell": 71758,
+        "buy": 67943,
         "stale": false,
         "unavailable": false
       },
@@ -42,22 +42,22 @@
         "name": "Gaga",
         "sell": 137625,
         "buy": 131008,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 138734,
-        "buy": 130608,
+        "sell": 139162,
+        "buy": 131027,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 139732,
-        "buy": 133646,
+        "sell": 139840,
+        "buy": 133141,
         "stale": false,
         "unavailable": false
       },
@@ -77,22 +77,22 @@
         "name": "Gaga",
         "sell": 425641,
         "buy": 407480,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
         "id": "zs",
         "name": "Zlatni Standard",
-        "sell": 430975,
-        "buy": 409014,
+        "sell": 427504,
+        "buy": 406726,
         "stale": false,
         "unavailable": false
       },
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 429709,
-        "buy": 412822,
+        "sell": 411261,
+        "buy": 411261,
         "stale": false,
         "unavailable": false
       },
@@ -112,7 +112,7 @@
         "name": "Gaga",
         "sell": 7220,
         "buy": 4733,
-        "stale": false,
+        "stale": true,
         "unavailable": false
       },
       {
@@ -127,8 +127,8 @@
       {
         "id": "tavex",
         "name": "Tavex",
-        "sell": 6959,
-        "buy": 4999,
+        "sell": 7129,
+        "buy": 5115,
         "stale": false,
         "unavailable": false
       },
@@ -167,30 +167,48 @@
     }
   },
   "spot": {
-    "xau": 3769.2,
-    "xag": 44.99,
-    "eurUsd": 1.0852,
-    "eurRsd": 117.02,
-    "usdRsd": 107.83
+    "xau": 3731.42,
+    "xag": 43.85,
+    "eurUsd": 1.0797,
+    "eurRsd": 117.73,
+    "usdRsd": 109.04
   },
   "news": [
     {
-      "title": "Zlato i srebro prate očekivanja oko kamatnih stopa Fed-a i kursa dolara",
+      "title": "Texas Buys $500 Million of Gold Bars With Rainy Day Fund",
       "source": "Bloomberg",
-      "url": "https://www.bloomberg.com/markets/commodities",
-      "time": "09:15"
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOU1BXaVRIUVQ5TDg4THQxRTFaZWdmNlZzZ0w2Zmp3ZVVpaVpOTm5icjlhZmxzdlRRdUJSRnJmLU1oSjRJOHBXQU1OaHBBdElTSFkycWRBYjFTdGlsRGpTcTU1UzhsVGIwMWN5aTVTOEVlOUFSYUxTbk92SFVZd3NWTThSMjdrSDBBeTZMTV92MEJGUU1wSG1HRWt3RnpOa1VfMW9jcC1DNlQzZw?oc=5",
+      "time": "13:51"
     },
     {
-      "title": "Potražnja centralnih banaka i ETF fondova drži podršku za XAU/USD",
-      "source": "Kitco",
-      "url": "https://www.kitco.com/news/gold/",
-      "time": "08:40"
+      "title": "It’s Never Mattered More That Gold Can’t Be Hacked",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOSnhEMUFEejVWa3FvWjgzdGpDcG1HZWxJeGFzZmtvTTNONU1kNlNHMjBkVG5lTFBWa09aUTVMZmtLN3VldDd2aWo4TVl6aF9JeGlWU3g1XzZLaVZMQ2RDZ05mSHB3VDZzdlNjZnZjNnd5RjUzVUtzMVEzOHVhZmZOQmRSUjZXVXNCWDJzZG1EUU5JUXplbGZtUXlaNHpGcTNzWUFz?oc=5",
+      "time": "13:42"
     },
     {
-      "title": "Industrijska potražnja za srebrom i odnos Au/Ag u fokusu investitora",
-      "source": "Berza",
-      "url": "https://www.bloomberg.com/markets",
-      "time": "08:05"
+      "title": "Gold Reserve Sues Abu Dhabi Royal’s Firm Over Venezuela Mine",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMjJ0RlloVF92ajluSktrTUUwRktpWU95b3ZEQ3dta2xpMTl1OHpLLTNFeWJ3dDBjQjAzcGsyMlBMM3F5THprV2laSVpCOXY2dG9GUzYzeXlwMzdpXzVfNzlVR3JmZUpJUnVMMGR6ODVvcFhlcVhwSEdYdDRHXzRSajQ5Q2dzd2VudERUSndpd2c1SHEzb3FNR2JwdWdJZjVnWS1kMGRpX2pHWXVfd3R1Yw?oc=5",
+      "time": "22:30"
+    },
+    {
+      "title": "Gold Holds Decline as Stubborn US Inflation Fuels Rate-Hike Bets",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPbE9EalBwZmJGdDZmaUs4dWFYcWFqM2pQLTJXaXVrV3JYSTNHb01ULTZoRTA3MmwyU282cUR6YnRrVzNjQ05EbWZvcnZJcHBlMTVkUXV0bWJvSmN1ekdNZ3FVSnR2WFpPOFJ1aEoxeVV4UkhBTTFnUTQtSWxhcEI5eFJXYkl6QzBFcGhsU2RwMjRhVzk1dEh0V3FjN3FyOVNmOWR4Mzh5TlNlYWdkVGhOT2xWckFzZw?oc=5",
+      "time": "20:54"
+    },
+    {
+      "title": "Lawyers Suing Nvidia Seize ‘Gold Mine’ in Huang Senate Testimony",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS0VIbzMtVTdNVnVfY3hoNlB1ekZsOGhubG1YRGlzb1JNVFBjeGpYZ0xlVXpPNlBBU2JQU3VIUkc3NFhZdW5RaHgxLTBrZmw2SjdUYTg2eGh0UjFfYU5xTkROTFFBU1lKSUk4YlR1SmlCeUVUQlNTNnNsZTRrM3hsUGREUTduSElXT3c0bDZzaG1tbXBzWFN6R1ZFZDBJTnpXZnhzdTlkUy13dnJtSl9LSWdsOA?oc=5",
+      "time": "15:15"
+    },
+    {
+      "title": "Golds Holds Gain as Traders Assess Fed Signals on Rate Hikes",
+      "source": "Bloomberg",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWXdONVdHb1JiaFhoc2FORllYVGFmRmpaVTd6YXBqbkVHY19wY3hNQ3NQWS1nb3R0VERkN29TNkJMa0dJcXVUV0lWYXpHMEFfLXdxTlJhWFIyamlldjNVSmFLenhhODJRNkp5OExJREh6QTN4cEVRUHVTVHZ1TVRHb0QwTXc1R3k5c3plSFhYSVdWcmhNaUhTS0daczhKRjdkckZuVVduanRWZDZ0ZVQ3MA?oc=5",
+      "time": "20:38"
     }
   ]
 }
